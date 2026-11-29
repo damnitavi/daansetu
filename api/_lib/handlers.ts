@@ -265,6 +265,7 @@ export async function handleClassifyRejection(body: unknown, env: Env): Promise<
 /* -------------------------------------------------------------------------- */
 
 const LOCALE: Record<string, string> = { hi: 'hi-IN', or: 'or-IN', en: 'en-IN', bn: 'bn-IN' };
+const SARVAM_LOCALE: Record<string, string> = { ...LOCALE, or: 'od-IN' };
 const SHORT_LANG: Record<string, string> = { hi: 'hi', or: 'or', en: 'en', bn: 'bn' };
 
 function speechConfig(env: Env): { provider: string; key: string } {
@@ -474,8 +475,9 @@ export async function handleAsr(body: unknown, env: Env): Promise<CoreResponse> 
       const form = new FormData();
       const extension = mimeType.includes('wav') ? 'wav' : mimeType.includes('mp4') ? 'mp4' : 'webm';
       form.append('file', audioBlob(audioBase64, mimeType), `audio.${extension}`);
-      form.append('model', 'saarika:v2');
-      form.append('language_code', LOCALE[lang] ?? 'hi-IN');
+      form.append('model', 'saaras:v4');
+      form.append('language_code', SARVAM_LOCALE[lang] ?? 'hi-IN');
+      form.append('mode', 'transcribe');
       const response = await fetch('https://api.sarvam.ai/speech-to-text', {
         method: 'POST',
         headers: { 'api-subscription-key': key },
@@ -570,10 +572,10 @@ export async function handleTts(body: unknown, env: Env): Promise<CoreResponse> 
           'api-subscription-key': key,
         },
         body: JSON.stringify({
-          inputs: [text],
-          target_language_code: LOCALE[lang] ?? 'hi-IN',
-          speaker: 'meera',
-          model: 'bulbul:v2',
+          text,
+          language_code: SARVAM_LOCALE[lang] ?? 'hi-IN',
+          speaker: 'simran',
+          model: 'bulbul:v3',
           pace: 0.9,
           speech_sample_rate: 22050,
         }),
