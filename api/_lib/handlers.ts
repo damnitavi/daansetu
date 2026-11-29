@@ -141,7 +141,7 @@ async function chatJSON(
 
 const ExtractInput = z.object({
   text: z.string().min(1).max(2000),
-  lang: z.enum(['hi', 'or', 'en']),
+  lang: z.enum(['hi', 'or', 'en', 'bn']),
   known: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(),
 });
 
@@ -224,7 +224,7 @@ export async function handleExtract(body: unknown, env: Env): Promise<CoreRespon
 
 const ClassifyInput = z.object({
   text: z.string().min(1).max(2000),
-  lang: z.enum(['hi', 'or', 'en']),
+  lang: z.enum(['hi', 'or', 'en', 'bn']),
 });
 
 const CODES = [
@@ -264,8 +264,8 @@ export async function handleClassifyRejection(body: unknown, env: Env): Promise<
 /* Speech                                                                     */
 /* -------------------------------------------------------------------------- */
 
-const LOCALE: Record<string, string> = { hi: 'hi-IN', or: 'or-IN', en: 'en-IN' };
-const SHORT_LANG: Record<string, string> = { hi: 'hi', or: 'or', en: 'en' };
+const LOCALE: Record<string, string> = { hi: 'hi-IN', or: 'or-IN', en: 'en-IN', bn: 'bn-IN' };
+const SHORT_LANG: Record<string, string> = { hi: 'hi', or: 'or', en: 'en', bn: 'bn' };
 
 function speechConfig(env: Env): { provider: string; key: string } {
   // With no key, fall back to the keyless preview voice so audio still works.
@@ -449,7 +449,7 @@ async function windowsLocalAsr(
 const AsrInput = z.object({
   audioBase64: z.string().min(100),
   mimeType: z.string().default('audio/webm'),
-  lang: z.enum(['hi', 'or', 'en']),
+  lang: z.enum(['hi', 'or', 'en', 'bn']),
 });
 
 export async function handleAsr(body: unknown, env: Env): Promise<CoreResponse> {
@@ -545,7 +545,7 @@ export async function handleAsr(body: unknown, env: Env): Promise<CoreResponse> 
 
 const TtsInput = z.object({
   text: z.string().min(1).max(600),
-  lang: z.enum(['hi', 'or', 'en']),
+  lang: z.enum(['hi', 'or', 'en', 'bn']),
 });
 
 export async function handleTts(body: unknown, env: Env): Promise<CoreResponse> {
@@ -636,7 +636,7 @@ const DocumentInput = z.object({
   imageBase64: z.string().min(100),
   mimeType: z.string().default('image/jpeg'),
   docType: z.string().max(60),
-  lang: z.enum(['hi', 'or', 'en']),
+  lang: z.enum(['hi', 'or', 'en', 'bn']),
 });
 
 const DocumentOutput = z.object({

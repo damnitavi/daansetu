@@ -31,6 +31,7 @@ import { RejectionExplanation, RejectionReasons } from './ui/RejectionFix';
 import { HelperTracker } from './ui/HelperTracker';
 import { DocumentPhoto } from './ui/DocumentPhoto';
 import { DebugBox } from './ui/DebugBox';
+import { TextInput } from './ui/TextInput';
 import { Icon } from './ui/Icons';
 
 const VOICE_SCREENS: Screen[] = [
@@ -985,6 +986,11 @@ export default function App() {
                 {t(lang, 'ui_rejected')}
               </button>
             ) : null}
+
+            <TextInput
+              lang={lang}
+              onSend={(text) => handleTranscript(text, [text], null)}
+            />
 
             {state.debug ? (
               <DebugBox

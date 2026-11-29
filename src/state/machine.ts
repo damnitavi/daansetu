@@ -593,7 +593,7 @@ export function reducer(state: State, action: Action): State {
       }
 
       const detected = shouldOfferLanguageSwitch(text, state.lang);
-      if (detected && detected !== state.lang && (detected === 'hi' || detected === 'or')) {
+      if (detected && detected !== state.lang && (detected === 'hi' || detected === 'or' || detected === 'bn')) {
         return withPrompt(
           { ...state, langOffer: detected, interim: '', finalTranscript: text },
           [
@@ -967,6 +967,7 @@ function applyWrongFact(state: State, kind: 'age' | 'district' | 'events'): Stat
 const LANGUAGE_LABEL: Record<Lang, string> = {
   hi: 'हिन्दी',
   or: 'ଓଡ଼ିଆ',
+  bn: 'বাংলা',
   en: 'English',
 };
 

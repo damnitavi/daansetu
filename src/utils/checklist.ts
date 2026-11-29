@@ -61,7 +61,7 @@ export function buildChecklist(
   }
 
   const date = now.toLocaleDateString(
-    lang === 'hi' ? 'hi-IN' : lang === 'or' ? 'or-IN' : 'en-IN',
+    lang === 'hi' ? 'hi-IN' : lang === 'or' ? 'or-IN' : lang === 'bn' ? 'bn-IN' : 'en-IN',
     { day: 'numeric', month: 'long', year: 'numeric' },
   );
 

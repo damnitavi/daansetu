@@ -130,8 +130,7 @@ describe('tap-only widow scenario', () => {
     let state = createInitialState({ lang: 'en' });
     state = reducer(state, { type: 'PICK_LANG', lang: 'en' });
     state = reducer(state, { type: 'TAP_EVENT', event: 'GIRL_IN_SCHOOL' });
-    expect(state.question).toBe('district');
-    state = reducer(state, { type: 'TAP_DISTRICT', id: 'Khordha' });
+    // New rules: GIRL_IN_SCHOOL starts with daughter_in_school (no district required for national schemes)
     expect(state.question).toBe('daughter_in_school');
     state = reducer(state, { type: 'ANSWER', value: false });
     expect(state.question).toBe('has_bank_account');

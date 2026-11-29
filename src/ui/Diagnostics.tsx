@@ -217,6 +217,7 @@ export default function Diagnostics() {
   const [checks, setChecks] = useState<Record<Lang, Check>>({
     hi: EMPTY,
     or: EMPTY,
+    bn: EMPTY,
     en: EMPTY,
   });
   const [env, setEnv] = useState<{

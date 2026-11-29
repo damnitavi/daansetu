@@ -6,6 +6,7 @@ export type AsrProviderName = 'webspeech' | 'cloud';
 export const SPEECH_LOCALE: Record<Lang, string> = {
   hi: 'hi-IN',
   or: 'or-IN',
+  bn: 'bn-IN',
   en: 'en-IN',
 };
 
@@ -17,6 +18,7 @@ export const SPEECH_LOCALE: Record<Lang, string> = {
 export const ASR_PROVIDER_BY_LANG: Record<Lang, AsrProviderName> = {
   hi: 'webspeech',
   en: 'webspeech',
+  bn: 'webspeech',
   or: 'cloud',
 };
 

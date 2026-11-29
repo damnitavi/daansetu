@@ -927,6 +927,66 @@ h1.display {
   background: #fff;
 }
 
+/* Text input box (always visible type-your-answer) ----------------------- */
+.text-input-box {
+  margin-top: 1rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  display: grid;
+  gap: 0.45rem;
+}
+.text-input-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.text-input-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+.text-input-row.focused {
+  border-color: var(--accent);
+}
+.text-input-field {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 17px;
+  padding: 0.5rem 0.6rem;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+}
+.text-input-send {
+  border-radius: 0;
+  border: none;
+  border-left: 1.5px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  font-size: 17px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.text-input-send:disabled {
+  background: var(--line);
+  color: var(--ink-soft);
+  cursor: default;
+}
+.text-input-send:not(:disabled):hover {
+  background: var(--accent-dark, #c05a00);
+}
+
 /* Diagnostics ------------------------------------------------------------- */
 .diag-card {
   background: var(--card);

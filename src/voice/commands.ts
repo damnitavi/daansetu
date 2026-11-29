@@ -112,9 +112,10 @@ const ACTION_WORDS: Record<VoiceAction, string[]> = {
 };
 
 const LANGUAGE_WORDS: Record<Lang, string[]> = {
-  hi: ['hindi', 'हिन्दी', 'हिंदी', 'हिंदी में', 'hindi mein', 'हिंदी भाषा'],
-  or: ['odia', 'oriya', 'odiya', 'ଓଡ଼ିଆ', 'ଓଡିଆ', 'ଓଡ଼ିଆରେ', 'उड़िया', 'ओड़िया', 'ओडिया'],
-  en: ['english', 'angrezi', 'अंग्रेजी', 'इंग्लिश', 'अंग्रेज़ी', 'english mein', 'ଇଂରାଜୀ'],
+  hi: ['hindi', 'हिन्दी', 'हिंदी', 'हिंदी में', 'hindi mein', 'हिंदी भाषा', 'হিন্দি'],
+  or: ['odia', 'oriya', 'odiya', 'ଓଡ଼ିଆ', 'ଓଡିଆ', 'ଓଡ଼ିଆରେ', 'उड़िया', 'ओड़िया', 'ओडिया', 'ওড়িয়া'],
+  bn: ['bengali', 'bangla', 'বাংলা', 'বাংলায়', 'বাংলা ভাষা', 'bangla mein', 'बंगाली', 'बांग्ला', 'ବଙ୍ଗାଳୀ'],
+  en: ['english', 'angrezi', 'अंग्रेजी', 'इंग्लिश', 'अंग्रेज़ी', 'english mein', 'ଇଂରାଜୀ', 'ইংরেজি'],
 };
 
 const ENTRIES: { action: VoiceAction; phrase: string }[] = Object.entries(ACTION_WORDS).flatMap(
@@ -132,7 +133,7 @@ function containsPhrase(normalised: string, phrase: string): boolean {
 export function matchLanguage(text: string): Lang | null {
   const norm = normalize(text);
   if (!norm) return null;
-  for (const lang of ['hi', 'or', 'en'] as Lang[]) {
+  for (const lang of ['hi', 'or', 'bn', 'en'] as Lang[]) {
     for (const word of LANGUAGE_WORDS[lang]) {
       if (containsPhrase(norm, normalize(word))) return lang;
     }

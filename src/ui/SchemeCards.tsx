@@ -2,6 +2,7 @@ import type { Lang } from '../i18n';
 import { t } from '../i18n';
 import type { Evaluation } from '../rules/engine';
 import { noteFor } from '../rules/reasons';
+import { docName } from '../utils/checklist';
 import { schemeReason } from '../utils/checklist';
 import { Icon } from './Icons';
 
@@ -31,6 +32,8 @@ export function SchemeCards({
           const name = evaluation.rule.names[lang] ?? evaluation.rule.names.en;
           const reason = schemeReason(evaluation, lang);
           const unsure = evaluation.verdict !== 'eligible' || !reason;
+          const sourceUrl = evaluation.rule.source_url;
+          const docs = evaluation.rule.documents ?? [];
           return (
             <article key={evaluation.rule.id} className={`scheme${unsure ? ' unsure' : ''}`}>
               <span className={`badge${unsure ? ' doubt' : ''}`}>
@@ -54,6 +57,25 @@ export function SchemeCards({
                   {t(lang, 'ck_where')}: {evaluation.rule.where_to_apply[lang] ?? evaluation.rule.where_to_apply.en}
                 </span>
               </p>
+              {docs.length > 0 && (
+                <p className="scheme-docs" style={{ marginTop: '0.4rem', fontSize: 14, color: 'var(--ink-soft)' }}>
+                  <strong>{t(lang, 'ui_required_docs')}:</strong>{' '}
+                  {docs.map((id) => docName(id, lang)).join(', ')}
+                </p>
+              )}
+              {sourceUrl ? (
+                <p className="scheme-link" style={{ marginTop: '0.4rem' }}>
+                  <a
+                    href={sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost btn-sm"
+                    style={{ fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                  >
+                    🔗 {t(lang, 'ui_official_link')}
+                  </a>
+                </p>
+              ) : null}
             </article>
           );
         })}

@@ -169,5 +169,9 @@
   "ui_voice_no_audio": "There is no {language} voice on this device, so I cannot read aloud. The words are on the screen.",
   "ui_voice_commands": "You can also say: repeat, read aloud, print, share, change language, start again, my application was rejected.",
   "ui_cannot_do": "I cannot do that here.",
-  "ui_voice_retry": "Try the microphone again"
+  "ui_voice_retry": "Try the microphone again",
+  "ui_type_label": "Or type your answer",
+  "ui_type_placeholder": "Type here and press Send…",
+  "ui_official_link": "Official scheme portal",
+  "ui_required_docs": "Required documents"
 }

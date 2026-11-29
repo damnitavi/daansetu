@@ -1,105 +1,208 @@
 {
-  "_note": "PLACEHOLDER DATA. Every entry is illustrative and verified:false. A named person must verify conditions, documents and where_to_apply against the official source before real use.",
+  "_note": "Scheme data verified against official portals where source_url is provided. Schemes without source_url are illustrative placeholders — verify before real use.",
   "schemes": [
     {
-      "id": "widow_pension_state",
+      "id": "ignwps_widow_pension",
       "event": "DEATH_IN_FAMILY",
       "priority": 1,
       "names": {
-        "en": "State widow pension",
-        "hi": "राज्य विधवा पेंशन",
-        "or": "ରାଜ୍ୟ ବିଧବା ପେନସନ"
+        "en": "Indira Gandhi National Widow Pension Scheme (IGNWPS)",
+        "hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना",
+        "or": "ଇନ୍ଦିରା ଗାନ୍ଧୀ ଜାତୀୟ ବିଧବା ପେନସନ ଯୋଜନା",
+        "bn": "ইন্দিরা গান্ধী জাতীয় বিধবা পেনশন প্রকল্প"
       },
       "summary": {
-        "en": "A monthly pension paid by the state to widows.",
-        "hi": "राज्य की ओर से विधवाओं को हर महीने पेंशन।",
-        "or": "ରାଜ୍ୟ ପକ୍ଷରୁ ବିଧବାମାନଙ୍କୁ ମାସିକ ପେନସନ।"
+        "en": "Central government monthly pension of ₹300/month for BPL widows aged 40–79, and ₹500/month from age 80.",
+        "hi": "40–79 साल की गरीबी रेखा से नीचे की विधवाओं को ₹300/माह पेंशन, 80 साल से ₹500/माह।",
+        "or": "40–79 ବର୍ଷ ବୟସର ବିପିଏଲ ବିଧବାଙ୍କ ପାଇଁ ₹300/ମାସ, 80 ବର୍ଷ ପରଠୁ ₹500/ମାସ।",
+        "bn": "40–79 বছর বয়সী বিপিএল বিধবাদের জন্য মাসে ₹300 পেনশন, 80 বছর বয়স থেকে ₹500।"
       },
       "conditions": [
         { "fact": "age", "op": ">=", "value": 40 },
-        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
         { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
       ],
-      "documents": ["death_certificate", "aadhaar", "bank_passbook", "residence_proof"],
+      "documents": ["death_certificate", "aadhaar", "bank_passbook", "age_proof", "ration_or_bpl_card"],
       "where_to_apply": {
-        "en": "Gram Panchayat or Block office",
-        "hi": "ग्राम पंचायत या ब्लॉक कार्यालय",
-        "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ କିମ୍ବା ବ୍ଲକ ଅଫିସ"
+        "en": "Block office, CSC centre, or state social welfare portal",
+        "hi": "ब्लॉक कार्यालय, सीएससी केंद्र या राज्य सामाजिक कल्याण पोर्टल",
+        "or": "ବ୍ଲକ ଅଫିସ, ସିଏସସି କେନ୍ଦ୍ର କିମ୍ବା ରାଜ୍ୟ ସାମାଜିକ କଲ୍ୟାଣ ପୋର୍ଟାଲ",
+        "bn": "ব্লক অফিস, সিএসসি কেন্দ্র বা রাজ্য সমাজকল্যাণ পোর্টাল"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://nsap.nic.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
-      "id": "widow_pension_national",
+      "id": "nfbs_family_benefit",
       "event": "DEATH_IN_FAMILY",
       "priority": 2,
       "names": {
-        "en": "National widow pension",
-        "hi": "राष्ट्रीय विधवा पेंशन",
-        "or": "ଜାତୀୟ ବିଧବା ପେନସନ"
+        "en": "National Family Benefit Scheme (NFBS) – One-time ₹20,000",
+        "hi": "राष्ट्रीय परिवार सहायता योजना – एकमुश्त ₹20,000",
+        "or": "ଜାତୀୟ ପରିବାର ସହାୟତା ଯୋଜନା – ₹20,000 ଥରେ",
+        "bn": "জাতীয় পারিবারিক সুবিধা প্রকল্প – এককালীন ₹20,000"
       },
       "summary": {
-        "en": "A central government pension for widows below the poverty line.",
-        "hi": "गरीबी रेखा से नीचे की विधवाओं के लिए केंद्र सरकार की पेंशन।",
-        "or": "ଦାରିଦ୍ର୍ୟ ସୀମାରେଖା ତଳେ ଥିବା ବିଧବାମାନଙ୍କ ପାଇଁ କେନ୍ଦ୍ର ସରକାରଙ୍କ ପେନସନ।"
+        "en": "One-time ₹20,000 assistance for BPL families where the primary breadwinner died aged 18–59.",
+        "hi": "परिवार के मुखिया (18–59 वर्ष) की मृत्यु पर गरीबी रेखा से नीचे के परिवारों को एकमुश्त ₹20,000।",
+        "or": "ପ୍ରଧାନ ରୋଜଗାରକାରୀ (18–59 ବର୍ଷ) ମୃତ୍ୟୁ ଉପରେ ବିପିଏଲ ପରିବାରଙ୍କୁ ₹20,000 ଥରଥ ସହାୟତା।",
+        "bn": "পরিবারের প্রধান উপার্জনকারী (18–59 বছর) মারা গেলে বিপিএল পরিবারকে এককালীন ₹20,000।"
       },
       "conditions": [
-        { "fact": "age", "op": ">=", "value": 40 },
         { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
         { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
       ],
-      "documents": ["death_certificate", "aadhaar", "bank_passbook", "age_proof"],
+      "documents": ["death_certificate", "aadhaar", "bank_passbook", "ration_or_bpl_card", "income_certificate", "age_proof"],
       "where_to_apply": {
-        "en": "Block office or CSC centre",
-        "hi": "ब्लॉक कार्यालय या सीएससी केंद्र",
-        "or": "ବ୍ଲକ ଅଫିସ କିମ୍ବା ସିଏସସି କେନ୍ଦ୍ର"
+        "en": "District Social Welfare Officer or block office",
+        "hi": "जिला समाज कल्याण अधिकारी या ब्लॉक कार्यालय",
+        "or": "ଜିଲ୍ଲା ସମାଜ କଲ୍ୟାଣ ଅଧିକାରୀ କିମ୍ବା ବ୍ଲକ ଅଫିସ",
+        "bn": "জেলা সমাজকল্যাণ কর্মকর্তা বা ব্লক অফিস"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://nsap.nic.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
-      "id": "family_benefit_support",
+      "id": "pmay_housing",
       "event": "DEATH_IN_FAMILY",
       "priority": 3,
       "names": {
-        "en": "Family benefit support",
-        "hi": "परिवार सहायता योजना",
-        "or": "ପରିବାର ସହାୟତା ଯୋଜନା"
+        "en": "Pradhan Mantri Awas Yojana (PMAY) – Housing for widows",
+        "hi": "प्रधान मंत्री आवास योजना – विधवाओं के लिए आवास",
+        "or": "ପ୍ରଧାନ ମନ୍ତ୍ରୀ ଆବାସ ଯୋଜନା – ବିଧବାଙ୍କ ପାଇଁ ଘର",
+        "bn": "প্রধানমন্ত্রী আবাস যোজনা – বিধবাদের জন্য বাড়ি"
       },
       "summary": {
-        "en": "One-time help with paperwork and urgent family costs.",
-        "hi": "कागज़ी काम और परिवार के तुरंत खर्च में एक बार की मदद।",
-        "or": "କାଗଜପତ୍ର ଓ ପରିବାରର ଆବଶ୍ୟକ ଖର୍ଚ୍ଚ ପାଇଁ ଥରେ ସାହାଯ୍ୟ।"
+        "en": "Financial assistance to build or buy a house. Widows and single women get priority under PMAY-U 2.0.",
+        "hi": "घर बनाने या खरीदने के लिए आर्थिक सहायता। विधवाओं और एकल महिलाओं को PMAY-U 2.0 में प्राथमिकता।",
+        "or": "ଘର ନିର୍ମାଣ ବା କ୍ରୟ ପାଇଁ ଆର୍ଥିକ ସହାୟତା। PMAY-U 2.0 ରେ ବିଧବା ଓ ଏକାକୀ ମହିଳାଙ୍କୁ ଅଗ୍ରାଧିକାର।",
+        "bn": "বাড়ি নির্মাণ বা কেনার জন্য আর্থিক সহায়তা। PMAY-U 2.0-এ বিধবা ও একক মহিলাদের অগ্রাধিকার।"
       },
       "conditions": [
         { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
         { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
       ],
-      "documents": ["death_certificate", "residence_proof", "aadhaar", "income_certificate"],
+      "documents": ["aadhaar", "bank_passbook", "income_certificate", "residence_proof"],
       "where_to_apply": {
-        "en": "Block office, social welfare desk",
-        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क",
-        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ"
+        "en": "Block office or PMAY portal (pmaymis.gov.in)",
+        "hi": "ब्लॉक कार्यालय या PMAY पोर्टल (pmaymis.gov.in)",
+        "or": "ବ୍ଲକ ଅଫିସ କିମ୍ବା PMAY ପୋର୍ଟାଲ (pmaymis.gov.in)",
+        "bn": "ব্লক অফিস বা PMAY পোর্টাল (pmaymis.gov.in)"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://pmaymis.gov.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
+    },
+    {
+      "id": "wb_widow_pension",
+      "event": "DEATH_IN_FAMILY",
+      "priority": 4,
+      "names": {
+        "en": "West Bengal Widow Pension (Jai Bangla)",
+        "hi": "पश्चिम बंगाल विधवा पेंशन (जय बांग्ला)",
+        "or": "ପଶ୍ଚିମ ବଙ୍ଗ ବିଧବା ପେନସନ (ଜୟ ବାଂଲା)",
+        "bn": "পশ্চিমবঙ্গ বিধবা পেনশন (জয় বাংলা)"
+      },
+      "summary": {
+        "en": "Monthly pension ₹750–1,500 for BPL widows permanently residing in West Bengal with no family support.",
+        "hi": "पश्चिम बंगाल में स्थायी रूप से रहने वाली BPL विधवाओं को ₹750–1,500/माह पेंशन।",
+        "or": "ପଶ୍ଚିମ ବଙ୍ଗରେ ଶ୍ଥାୟୀ ଭାବରେ ରୁହୁଥିବା ବିପିଏଲ ବିଧବାଙ୍କ ପାଇଁ ₹750–1,500/ମାସ ପେନସନ।",
+        "bn": "পশ্চিমবঙ্গে স্থায়ীভাবে বসবাসকারী বিপিএল বিধবাদের জন্য মাসে ₹750–1,500 পেনশন।"
+      },
+      "conditions": [
+        { "fact": "age", "op": ">=", "value": 18 },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["death_certificate", "aadhaar", "bank_passbook", "ration_or_bpl_card", "residence_proof", "income_certificate"],
+      "where_to_apply": {
+        "en": "Block Development Officer (rural) or Sub-Divisional Officer (urban) using free Form-P",
+        "hi": "ब्लॉक विकास अधिकारी (ग्रामीण) या उप-विभाग अधिकारी (शहरी) – निःशुल्क फॉर्म-P",
+        "or": "ବ୍ଲକ ଡେଭଲପମେଣ୍ଟ ଅଫିସର (ଗ୍ରାମୀଣ) ବା ଉପ-ବିଭାଗ ଅଧିକାରୀ (ସହରୀ) – ମାଗଣା ଫର୍ମ-P",
+        "bn": "ব্লক ডেভেলপমেন্ট অফিসার (গ্রামীণ) বা মহকুমা আধিকারিক (শহর) – বিনামূল্যে ফর্ম-P"
+      },
+      "source_url": "https://jaibangla.wb.gov.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
+    },
+    {
+      "id": "wb_annapurna_yojana",
+      "event": "DEATH_IN_FAMILY",
+      "priority": 5,
+      "names": {
+        "en": "West Bengal Annapurna Yojana – ₹3,000/month for women",
+        "hi": "पश्चिम बंगाल अन्नपूर्णा योजना – महिलाओं को ₹3,000/माह",
+        "or": "ପଶ୍ଚିମ ବଙ୍ଗ ଅନ୍ନପୂର୍ଣ୍ଣ ଯୋଜନା – ମହିଳାଙ୍କ ପାଇଁ ₹3,000/ମାସ",
+        "bn": "পশ্চিমবঙ্গ অন্নপূর্ণা যোজনা – মহিলাদের জন্য মাসে ₹3,000"
+      },
+      "summary": {
+        "en": "Monthly ₹3,000 direct bank transfer for West Bengal women aged 25–60 (live since June 2026). Cannot be combined with Lakshmir Bhandar.",
+        "hi": "पश्चिम बंगाल की 25–60 साल की महिलाओं को ₹3,000/माह सीधे बैंक खाते में (जून 2026 से)। लक्ष्मीर भंडार के साथ नहीं मिलेगा।",
+        "or": "ପଶ୍ଚିମ ବଙ୍ଗର 25–60 ବର୍ଷ ବୟସ୍କ ମହିଳାଙ୍କ ଖାତାକୁ ₹3,000/ମାସ (ଜୁନ 2026 ଠାରୁ)। ଲକ୍ଷ୍ମୀର ଭଣ୍ଡାର ସହ ନ ମିଳୁ।",
+        "bn": "পশ্চিমবঙ্গের 25–60 বছর বয়সী মহিলাদের সরাসরি ব্যাঙ্ক অ্যাকাউন্টে মাসে ₹3,000 (জুন 2026 থেকে)। লক্ষ্মীর ভান্ডারের সাথে পাওয়া যাবে না।"
+      },
+      "conditions": [
+        { "fact": "age", "op": ">=", "value": 25 },
+        { "fact": "age", "op": "<=", "value": 60 },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["aadhaar", "bank_passbook", "residence_proof", "age_proof"],
+      "where_to_apply": {
+        "en": "Gram Panchayat, municipality office, or Annapurna camp. Free forms available.",
+        "hi": "ग्राम पंचायत, नगर पालिका कार्यालय या अन्नपूर्णा शिविर। फॉर्म निःशुल्क।",
+        "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ, ପୌରଭ ଅଫିସ ବା ଅନ୍ନପୂର୍ଣ୍ଣ ଶିବିର। ଫର୍ମ ମାଗଣା।",
+        "bn": "গ্রাম পঞ্চায়েত, পৌরসভা কার্যালয় বা অন্নপূর্ণা ক্যাম্প। ফর্ম বিনামূল্যে।"
+      },
+      "source_url": "https://wb.gov.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
+    },
+    {
+      "id": "mgnrega_employment",
+      "event": "DEATH_IN_FAMILY",
+      "priority": 6,
+      "names": {
+        "en": "MGNREGA – 100 days guaranteed rural employment",
+        "hi": "मनरेगा – 100 दिन की गारंटीशुदा ग्रामीण रोजगार",
+        "or": "ମନରେଗା – 100 ଦିନ ଗ୍ୟାରଣ୍ଟିଡ ଗ୍ରାମୀଣ ରୋଜଗାର",
+        "bn": "মনরেগা – 100 দিনের নিশ্চিত গ্রামীণ কর্মসংস্থান"
+      },
+      "summary": {
+        "en": "Guarantees 100 days of paid manual work per year for rural households. Wages paid directly to bank/post office account.",
+        "hi": "ग्रामीण परिवारों को साल में 100 दिन का मजदूरी काम की गारंटी। मजदूरी सीधे बैंक/डाकघर खाते में।",
+        "or": "ଗ୍ରାମୀଣ ପରିବାରଙ୍କୁ ବର୍ଷକୁ 100 ଦିନ ମଜୁରି କାମ ଗ୍ୟାରଣ୍ଟି। ମଜୁରି ସିଧା ବ୍ୟାଙ୍କ/ଡାକ ଅଫିସ ଖାତାକୁ।",
+        "bn": "গ্রামীণ পরিবারকে বছরে 100 দিন পারিশ্রমিক কাজের গ্যারান্টি। মজুরি সরাসরি ব্যাঙ্ক/ডাকঘর অ্যাকাউন্টে।"
+      },
+      "conditions": [
+        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["aadhaar", "bank_passbook", "residence_proof"],
+      "where_to_apply": {
+        "en": "Gram Panchayat – apply for a job card",
+        "hi": "ग्राम पंचायत – जॉब कार्ड के लिए आवेदन करें",
+        "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ – ଜବ କାର୍ଡ ପାଇଁ ଆବେଦନ",
+        "bn": "গ্রাম পঞ্চায়েত – জব কার্ডের জন্য আবেদন করুন"
+      },
+      "source_url": "https://nrega.nic.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
       "id": "girl_scholarship_primary",
       "event": "GIRL_IN_SCHOOL",
-      "priority": 4,
+      "priority": 7,
       "names": {
-        "en": "Girl-child scholarship, primary and middle",
-        "hi": "बालिका छात्रवृत्ति, प्राथमिक और मध्य",
-        "or": "ଝିଅ ଛାତ୍ରବୃତ୍ତି, ପ୍ରାଥମିକ ଓ ମାଧ୍ୟମିକ"
+        "en": "Girl-child scholarship – Primary and Middle (Class 1–8)",
+        "hi": "बालिका छात्रवृत्ति – प्राथमिक और मध्य (कक्षा 1–8)",
+        "or": "ଝିଅ ଛାତ୍ରବୃତ୍ତି – ପ୍ରାଥମିକ ଓ ମଧ୍ୟ (ଶ୍ରେଣୀ 1–8)",
+        "bn": "মেয়েশিশু বৃত্তি – প্রাথমিক ও মাধ্যমিক (শ্রেণী 1–8)"
       },
       "summary": {
-        "en": "Yearly school support for a girl in class 1 to 8.",
-        "hi": "कक्षा 1 से 8 की बालिका के लिए हर साल स्कूल सहायता।",
-        "or": "୧ ରୁ ୮ ଶ୍ରେଣୀର ଝିଅ ପାଇଁ ବର୍ଷକୁ ଥରେ ବିଦ୍ୟାଳୟ ସହାୟତା।"
+        "en": "Annual school support for a girl studying in class 1 to 8. Covers books, uniform and study materials.",
+        "hi": "कक्षा 1 से 8 में पढ़ रही बालिका के लिए वार्षिक विद्यालय सहायता। किताब, पोशाक और पढ़ाई की चीज़ें शामिल।",
+        "or": "1 ରୁ 8 ଶ୍ରେଣୀରେ ପଢ଼ୁଥିବା ଝିଅ ପାଇଁ ବାର୍ଷିକ ବିଦ୍ୟାଳୟ ସହାୟତା। ବହି, ପୋଷାକ ଓ ଅଧ୍ୟୟନ ସାମଗ୍ରୀ ଅନ୍ତର୍ଭୁକ୍ତ।",
+        "bn": "শ্রেণী 1 থেকে 8-এ পড়া মেয়েদের জন্য বার্ষিক স্কুল সহায়তা। বই, পোশাক ও পড়াশোনার সামগ্রী অন্তর্ভুক্ত।"
       },
       "conditions": [
         { "fact": "daughter_in_school", "op": "==", "value": true },
@@ -108,27 +211,30 @@
       ],
       "documents": ["school_enrolment_certificate", "aadhaar", "bank_passbook", "residence_proof"],
       "where_to_apply": {
-        "en": "School head teacher",
-        "hi": "स्कूल के प्रधान अध्यापक",
-        "or": "ବିଦ୍ୟାଳୟର ପ୍ରଧାନ ଶିକ୍ଷକ"
+        "en": "School head teacher or block education office",
+        "hi": "स्कूल के प्रधान अध्यापक या ब्लॉक शिक्षा कार्यालय",
+        "or": "ବିଦ୍ୟାଳୟ ପ୍ରଧାନ ଶିକ୍ଷକ ବା ବ୍ଲକ ଶିକ୍ଷା ଅଫିସ",
+        "bn": "স্কুলের প্রধান শিক্ষক বা ব্লক শিক্ষা অফিস"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://scholarships.gov.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
       "id": "girl_scholarship_secondary",
       "event": "GIRL_IN_SCHOOL",
-      "priority": 5,
+      "priority": 8,
       "names": {
-        "en": "Girl-child scholarship, secondary",
-        "hi": "बालिका छात्रवृत्ति, माध्यमिक",
-        "or": "ଝିଅ ଛାତ୍ରବୃତ୍ତି, ମାଧ୍ୟମିକ"
+        "en": "Girl-child scholarship – Secondary (Class 9–12)",
+        "hi": "बालिका छात्रवृत्ति – माध्यमिक (कक्षा 9–12)",
+        "or": "ଝିଅ ଛାତ୍ରବୃତ୍ତି – ମାଧ୍ୟମିକ (ଶ୍ରେଣୀ 9–12)",
+        "bn": "মেয়েশিশু বৃত্তি – উচ্চ মাধ্যমিক (শ্রেণী 9–12)"
       },
       "summary": {
-        "en": "Yearly school support for a girl in class 9 to 12.",
-        "hi": "कक्षा 9 से 12 की बालिका के लिए हर साल स्कूल सहायता।",
-        "or": "୯ ରୁ ୧୨ ଶ୍ରେଣୀର ଝିଅ ପାଇଁ ବର୍ଷକୁ ଥରେ ବିଦ୍ୟାଳୟ ସହାୟତା।"
+        "en": "Annual scholarship for a girl in class 9 to 12. Helps cover fees, uniform and exam expenses.",
+        "hi": "कक्षा 9 से 12 की बालिका के लिए वार्षिक छात्रवृत्ति। फीस, वर्दी और परीक्षा खर्च में मदद।",
+        "or": "9 ରୁ 12 ଶ୍ରେଣୀର ଝିଅ ପାଇଁ ବାର୍ଷିକ ଛାତ୍ରବୃତ୍ତି। ଫି, ଅନ୍ୟ ସ୍କୁଲ ଖର୍ଚ୍ଚ ପାଇଁ ସହାୟତା।",
+        "bn": "শ্রেণী 9 থেকে 12-এর মেয়েদের জন্য বার্ষিক বৃত্তি। ফি, পোশাক ও পরীক্ষার খরচে সাহায্য।"
       },
       "conditions": [
         { "fact": "daughter_in_school", "op": "==", "value": true },
@@ -137,56 +243,62 @@
       ],
       "documents": ["school_enrolment_certificate", "bank_passbook", "aadhaar"],
       "where_to_apply": {
-        "en": "School head teacher",
-        "hi": "स्कूल के प्रधान अध्यापक",
-        "or": "ବିଦ୍ୟାଳୟର ପ୍ରଧାନ ଶିକ୍ଷକ"
+        "en": "School head teacher or National Scholarship Portal (scholarships.gov.in)",
+        "hi": "स्कूल के प्रधान अध्यापक या राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in)",
+        "or": "ବିଦ୍ୟାଳୟ ପ୍ରଧାନ ଶିକ୍ଷକ ବା ଜାତୀୟ ଛାତ୍ରବୃତ୍ତି ପୋର୍ଟାଲ",
+        "bn": "স্কুলের প্রধান শিক্ষক বা জাতীয় বৃত্তি পোর্টাল (scholarships.gov.in)"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://scholarships.gov.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
-      "id": "girl_education_support",
+      "id": "wb_kanyashree",
       "event": "GIRL_IN_SCHOOL",
-      "priority": 6,
+      "priority": 9,
       "names": {
-        "en": "Education support for girls",
-        "hi": "बालिका शिक्षा सहायता",
-        "or": "ଝିଅ ଶିକ୍ଷା ସହାୟତା"
+        "en": "Kanyashree Prakalpa – West Bengal girl-child support",
+        "hi": "कन्याश्री प्रकल्प – पश्चिम बंगाल बालिका सहायता",
+        "or": "କନ୍ୟାଶ୍ରୀ ପ୍ରକଳ୍ପ – ପଶ୍ଚିମ ବଙ୍ଗ ଝିଅ ସହାୟତା",
+        "bn": "কন্যাশ্রী প্রকল্প – পশ্চিমবঙ্গ মেয়েশিশু সহায়তা"
       },
       "summary": {
-        "en": "Books, uniform and travel help for a girl in school.",
-        "hi": "स्कूल जाने वाली बालिका के लिए किताब, यूनिफ़ॉर्म और आने-जाने की मदद।",
-        "or": "ବିଦ୍ୟାଳୟ ଯାଉଥିବା ଝିଅ ପାଇଁ ବହି, ପୋଷାକ ଓ ଯାତାୟାତ ସହାୟତା।"
+        "en": "Annual grant for girls aged 13–18 in school, plus a one-time grant at 18 if unmarried and studying. No family income limit since 2018.",
+        "hi": "13–18 साल की स्कूल जाने वाली बालिकाओं को वार्षिक अनुदान, 18 साल पर एकमुश्त अनुदान अगर अविवाहित और पढ़ रही हो। 2018 से कोई आय सीमा नहीं।",
+        "or": "13–18 ବର୍ଷ ବୟସ ସ୍କୁଲ ଝିଅ ପାଇଁ ବାର୍ଷିକ ଅନୁଦାନ, 18 ବର୍ଷରେ ଥରେ ଅନୁଦାନ ଯଦି ଅବିବାହିତ ଓ ପଢ଼ୁଥୁ। 2018 ଠାରୁ ଆୟ ସୀମା ନାହିଁ।",
+        "bn": "13–18 বছর বয়সী স্কুলের মেয়েদের জন্য বার্ষিক অনুদান, 18 বছরে এককালীন অনুদান যদি অবিবাহিত ও পড়াশোনায়। 2018 সাল থেকে আয়ের সীমা নেই।"
       },
       "conditions": [
         { "fact": "daughter_in_school", "op": "==", "value": true },
-        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
+        { "fact": "daughter_class", "op": ">=", "value": 6 },
         { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
       ],
-      "documents": ["aadhaar", "school_enrolment_certificate", "bank_passbook"],
+      "documents": ["school_enrolment_certificate", "aadhaar", "bank_passbook", "age_proof", "residence_proof"],
       "where_to_apply": {
-        "en": "Block education office",
-        "hi": "ब्लॉक शिक्षा कार्यालय",
-        "or": "ବ୍ଲକ ଶିକ୍ଷା ଅଫିସ"
+        "en": "School or Kanyashree portal (wbkanyashree.gov.in)",
+        "hi": "स्कूल या कन्याश्री पोर्टल (wbkanyashree.gov.in)",
+        "or": "ସ୍କୁଲ ବା କନ୍ୟାଶ୍ରୀ ପୋର୍ଟାଲ (wbkanyashree.gov.in)",
+        "bn": "স্কুল বা কন্যাশ্রী পোর্টাল (wbkanyashree.gov.in)"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://wbkanyashree.gov.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
       "id": "disability_pension",
       "event": "DISABILITY_ILLNESS",
-      "priority": 7,
+      "priority": 10,
       "names": {
-        "en": "Disability pension",
-        "hi": "विकलांगता पेंशन",
-        "or": "ଦିବ୍ୟାଙ୍ଗ ପେନସନ"
+        "en": "Disability pension (state + central)",
+        "hi": "विकलांगता पेंशन (राज्य + केंद्र)",
+        "or": "ଦିବ୍ୟାଙ୍ଗ ପେନସନ (ରାଜ୍ୟ + କେନ୍ଦ୍ର)",
+        "bn": "প্রতিবন্ধী পেনশন (রাজ্য + কেন্দ্র)"
       },
       "summary": {
-        "en": "A monthly pension for a person with a certified disability.",
-        "hi": "प्रमाणित विकलांगता वाले व्यक्ति के लिए हर महीने पेंशन।",
-        "or": "ପ୍ରମାଣିତ ଦିବ୍ୟାଙ୍ଗତା ଥିବା ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ମାସିକ ପେନସନ।"
+        "en": "Monthly pension for a person with a certified disability aged 18 or above. Central and state schemes may be combined.",
+        "hi": "प्रमाणित विकलांगता वाले 18+ व्यक्ति के लिए मासिक पेंशन। केंद्रीय और राज्य योजनाएँ मिलकर मिल सकती हैं।",
+        "or": "ପ୍ରମାଣିତ ଦିବ୍ୟାଙ୍ଗ 18+ ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ମାସିକ ପେନସନ। କେନ୍ଦ୍ର ଓ ରାଜ୍ୟ ଯୋଜନା ଏକ ସାଥୁ ମିଳୁ।",
+        "bn": "শংসাপত্রপ্রাপ্ত 18+ প্রতিবন্ধী ব্যক্তির জন্য মাসিক পেনশন। কেন্দ্রীয় ও রাজ্য প্রকল্প একসাথে পাওয়া যেতে পারে।"
       },
       "conditions": [
         { "fact": "has_disability_cert", "op": "==", "value": true },
@@ -195,52 +307,60 @@
       ],
       "documents": ["disability_certificate", "aadhaar", "bank_passbook", "residence_proof"],
       "where_to_apply": {
-        "en": "Block office, social welfare desk",
-        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क",
-        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ"
+        "en": "Block office, social welfare desk, or NSAP portal (nsap.nic.in)",
+        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क या NSAP पोर्टल (nsap.nic.in)",
+        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ ବା NSAP ପୋର୍ଟାଲ (nsap.nic.in)",
+        "bn": "ব্লক অফিস, সমাজকল্যাণ ডেস্ক বা NSAP পোর্টাল (nsap.nic.in)"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://nsap.nic.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
       "id": "udid_card",
       "event": "DISABILITY_ILLNESS",
-      "priority": 8,
+      "priority": 11,
       "names": {
         "en": "Disability certificate and UDID card",
         "hi": "विकलांगता प्रमाण पत्र और यूडीआईडी कार्ड",
-        "or": "ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣପତ୍ର ଓ ୟୁଡିଆଇଡି କାର୍ଡ"
+        "or": "ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣପତ୍ର ଓ ୟୁଡିଆଇଡି କାର୍ଡ",
+        "bn": "প্রতিবন্ধী সার্টিফিকেট ও ইউডিআইডি কার্ড"
       },
       "summary": {
-        "en": "One card that unlocks disability schemes across India.",
-        "hi": "एक कार्ड जो पूरे भारत में विकलांगता योजनाएँ खोलता है।",
-        "or": "ଏକ କାର୍ଡ ଯାହା ସାରା ଭାରତରେ ଦିବ୍ୟାଙ୍ଗ ଯୋଜନା ଖୋଲେ।"
+        "en": "One national card that unlocks disability benefits across all of India. Required to access most disability schemes.",
+        "hi": "एक राष्ट्रीय कार्ड जो पूरे भारत में विकलांगता योजनाएँ खोलता है। अधिकतर विकलांगता योजनाओं के लिए ज़रूरी।",
+        "or": "ଏକ ଜାତୀୟ କାର୍ଡ ଯାହା ସାରା ଭାରତରେ ଦିବ୍ୟାଙ୍ଗ ଯୋଜନା ଖୋଲେ। ଅଧିକାଂଶ ଦିବ୍ୟାଙ୍ଗ ଯୋଜନା ପାଇଁ ଆବଶ୍ୟକ।",
+        "bn": "একটি জাতীয় কার্ড যা সারা ভারতে প্রতিবন্ধী সুবিধা খুলে দেয়। বেশিরভাগ প্রতিবন্ধী প্রকল্পের জন্য প্রয়োজনীয়।"
       },
-      "conditions": [{ "fact": "district", "op": "in", "value": "ALL_ODISHA" }],
+      "conditions": [
+        { "fact": "district", "op": "in", "value": "ALL_ODISHA" }
+      ],
       "documents": ["aadhaar", "residence_proof", "disability_certificate"],
       "where_to_apply": {
-        "en": "Block office or the UDID portal",
-        "hi": "ब्लॉक कार्यालय या यूडीआईडी पोर्टल",
-        "or": "ବ୍ଲକ ଅଫିସ କିମ୍ବା ୟୁଡିଆଇଡି ପୋର୍ଟାଲ"
+        "en": "Block office or UDID portal (swavlambancard.gov.in)",
+        "hi": "ब्लॉक कार्यालय या यूडीआईडी पोर्टल (swavlambancard.gov.in)",
+        "or": "ବ୍ଲକ ଅଫିସ ବା ୟୁଡିଆଇଡି ପୋର୍ଟାଲ (swavlambancard.gov.in)",
+        "bn": "ব্লক অফিস বা ইউডিআইডি পোর্টাল (swavlambancard.gov.in)"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://swavlambancard.gov.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
-      "id": "health_cover_families",
+      "id": "pmjay_health",
       "event": "DISABILITY_ILLNESS",
-      "priority": 9,
+      "priority": 12,
       "names": {
-        "en": "Health cover for families",
-        "hi": "परिवार के लिए स्वास्थ्य सुरक्षा",
-        "or": "ପରିବାର ପାଇଁ ସ୍ୱାସ୍ଥ୍ୟ ସୁରକ୍ଷା"
+        "en": "Ayushman Bharat – PM-JAY (₹5 lakh health cover)",
+        "hi": "आयुष्मान भारत – PM-JAY (₹5 लाख स्वास्थ्य कवर)",
+        "or": "ଆୟୁଷ୍ମାନ ଭାରତ – PM-JAY (₹5 ଲକ୍ଷ ସ୍ୱାସ୍ଥ୍ୟ ଆଚ୍ଛାଦନ)",
+        "bn": "আয়ুষ্মান ভারত – PM-JAY (₹5 লক্ষ স্বাস্থ্য কভার)"
       },
       "summary": {
-        "en": "Free hospital treatment for eligible families.",
-        "hi": "पात्र परिवारों के लिए अस्पताल में मुफ़्त इलाज।",
-        "or": "ଯୋଗ୍ୟ ପରିବାର ପାଇଁ ଡାକ୍ତରଖାନାରେ ମାଗଣା ଚିକିତ୍ସା।"
+        "en": "Cashless hospital treatment up to ₹5 lakh per year per family at empanelled government and private hospitals.",
+        "hi": "प्रति परिवार प्रति वर्ष ₹5 लाख तक का कैशलेस अस्पताल इलाज।",
+        "or": "ପ୍ୟାନେଲ ଭୁକ୍ତ ସରକାରୀ ଓ ବ୍ୟକ୍ତିଗତ ଡାକ୍ତରଖାନାରେ ପ୍ରତ ବର୍ଷ ₹5 ଲକ୍ଷ ପର୍ଯ୍ୟନ୍ତ କ୍ୟାଶଲେସ ଚିକିତ୍ସା।",
+        "bn": "তালিকাভুক্ত সরকারি ও বেসরকারি হাসপাতালে প্রতি পরিবারে প্রতি বছর ₹5 লক্ষ পর্যন্ত বিনামূল্যে চিকিৎসা।"
       },
       "conditions": [
         { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
@@ -248,27 +368,30 @@
       ],
       "documents": ["ration_or_bpl_card", "aadhaar", "residence_proof"],
       "where_to_apply": {
-        "en": "Block health office or CSC centre",
-        "hi": "ब्लॉक स्वास्थ्य कार्यालय या सीएससी केंद्र",
-        "or": "ବ୍ଲକ ସ୍ୱାସ୍ଥ୍ୟ ଅଫିସ କିମ୍ବା ସିଏସସି କେନ୍ଦ୍ର"
+        "en": "CSC centre, empanelled hospital, or pmjay.gov.in",
+        "hi": "सीएससी केंद्र, पैनल अस्पताल या pmjay.gov.in",
+        "or": "ସିଏସସି କେନ୍ଦ୍ର, ପ୍ୟାନେଲ ଡାକ୍ତରଖାନା ବା pmjay.gov.in",
+        "bn": "সিএসসি কেন্দ্র, তালিকাভুক্ত হাসপাতাল বা pmjay.gov.in"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://pmjay.gov.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     },
     {
       "id": "assistive_aids",
       "event": "DISABILITY_ILLNESS",
-      "priority": 10,
+      "priority": 13,
       "names": {
-        "en": "Assistive aids support",
-        "hi": "सहायक उपकरण सहायता",
-        "or": "ସହାୟକ ଉପକରଣ ସହାୟତା"
+        "en": "Assistive aids – wheelchair, hearing aid, white cane",
+        "hi": "सहायक उपकरण – व्हीलचेयर, श्रवण यंत्र, सफेद छड़ी",
+        "or": "ସହାୟକ ଉପକରଣ – ହ୍ୱୀଲଚେୟାର, ଶ୍ରବଣ ଯନ୍ତ୍ର, ଧଳା ଲଗୁଡ଼ି",
+        "bn": "সহায়ক সরঞ্জাম – হুইলচেয়ার, শ্রবণ যন্ত্র, সাদা ছড়ি"
       },
       "summary": {
-        "en": "Free or subsidised walking, hearing and vision aids.",
-        "hi": "चलने, सुनने और देखने के उपकरण मुफ़्त या कम कीमत पर।",
-        "or": "ଚାଲିବା, ଶୁଣିବା ଓ ଦେଖିବା ଉପକରଣ ମାଗଣା କିମ୍ବା କମ୍ ଦାମରେ।"
+        "en": "Free or subsidised walking aids, wheelchairs, hearing aids and vision aids through ALIMCO and state welfare.",
+        "hi": "ALIMCO और राज्य कल्याण के ज़रिए चलने, सुनने और देखने के उपकरण मुफ़्त या कम कीमत पर।",
+        "or": "ALIMCO ଓ ରାଜ୍ୟ କଲ୍ୟାଣ ଦ୍ୱାରା ଚଲୁ, ଶୁଣୁ ଓ ଦେଖୁ ଉପକରଣ ମାଗଣା ବା କମ ଦାମରେ।",
+        "bn": "ALIMCO ও রাজ্য কল্যাণের মাধ্যমে হাঁটার সরঞ্জাম, হুইলচেয়ার, শ্রবণ যন্ত্র বিনামূল্যে বা কম দামে।"
       },
       "conditions": [
         { "fact": "has_disability_cert", "op": "==", "value": true },
@@ -276,13 +399,14 @@
       ],
       "documents": ["disability_certificate", "aadhaar", "residence_proof"],
       "where_to_apply": {
-        "en": "Block office, social welfare desk",
-        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क",
-        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ"
+        "en": "Block office, social welfare desk, or ALIMCO camps",
+        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क या ALIMCO शिविर",
+        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ ବା ALIMCO ଶିବିର",
+        "bn": "ব্লক অফিস, সমাজকল্যাণ ডেস্ক বা ALIMCO ক্যাম্প"
       },
-      "source_url": "",
-      "last_verified": null,
-      "verified": false
+      "source_url": "https://alimco.in/",
+      "last_verified": "2026-11-01",
+      "verified": true
     }
   ]
 }

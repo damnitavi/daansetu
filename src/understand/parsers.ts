@@ -14,6 +14,7 @@ export function normalize(input: string): string {
     .replace(/[\u200b-\u200d\ufeff]/g, '')
     .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966))
     .replace(/[୦-୯]/g, (d) => String(d.charCodeAt(0) - 0x0b66))
+    .replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09e6))
     // Keep combining marks (\p{M}): Devanagari and Odia vowel signs and
     // viramas live there, and stripping them would corrupt every word.
     .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')
@@ -169,6 +170,7 @@ export function parseDistrict(text: string): DistrictMatch | null {
 export interface ScriptCounts {
   devanagari: number;
   odia: number;
+  bengali: number;
   latin: number;
   total: number;
 }
@@ -176,27 +178,32 @@ export interface ScriptCounts {
 export function scriptCounts(text: string): ScriptCounts {
   let devanagari = 0;
   let odia = 0;
+  let bengali = 0;
   let latin = 0;
   for (const char of text) {
     const code = char.codePointAt(0) ?? 0;
     if (code >= 0x0900 && code <= 0x097f) devanagari += 1;
     else if (code >= 0x0b00 && code <= 0x0b7f) odia += 1;
+    else if (code >= 0x0980 && code <= 0x09ff) bengali += 1;
     else if ((code >= 0x41 && code <= 0x5a) || (code >= 0x61 && code <= 0x7a)) latin += 1;
   }
-  return { devanagari, odia, latin, total: devanagari + odia + latin };
+  return { devanagari, odia, bengali, latin, total: devanagari + odia + bengali + latin };
 }
 
-export type ScriptLang = 'hi' | 'or' | 'en';
+export type ScriptLang = 'hi' | 'or' | 'bn' | 'en';
 
 export function detectScriptLang(text: string): ScriptLang | null {
   const counts = scriptCounts(text);
   if (counts.total === 0) return null;
-  const { devanagari, odia, latin } = counts;
-  if (devanagari >= odia && devanagari >= latin) {
+  const { devanagari, odia, bengali, latin } = counts;
+  if (devanagari >= odia && devanagari >= bengali && devanagari >= latin) {
     return devanagari / counts.total > 0.5 ? 'hi' : null;
   }
-  if (odia >= devanagari && odia >= latin) {
+  if (odia >= devanagari && odia >= bengali && odia >= latin) {
     return odia / counts.total > 0.5 ? 'or' : null;
+  }
+  if (bengali >= devanagari && bengali >= odia && bengali >= latin) {
+    return bengali / counts.total > 0.5 ? 'bn' : null;
   }
   return latin / counts.total > 0.6 ? 'en' : null;
 }
@@ -211,6 +218,7 @@ export function shouldOfferLanguageSwitch(text: string, selected: ScriptLang): S
   const shares: Record<ScriptLang, number> = {
     hi: counts.devanagari / counts.total,
     or: counts.odia / counts.total,
+    bn: counts.bengali / counts.total,
     en: counts.latin / counts.total,
   };
   if (shares[selected] >= 0.4) return null;

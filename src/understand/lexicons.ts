@@ -14,6 +14,9 @@ export const YES_WORDS = [
   'theek hai', 'thik hai', 'thik', 'sahi', 'sahi hai', 'bilkul', 'bilkul sahi', 'acha', 'achha', 'chalega', 'mere paas hai', 'paas hai', 'hai',
   'ହଁ', 'ହାଁ', 'ହଁ ହଁ', 'ହଁ ଅଛି', 'ଠିକ୍ ଅଛି', 'ଠିକ ଅଛି', 'ଠିକ୍', 'ଅଛି', 'ହଉ', 'ମୋ ପାଖରେ ଅଛି',
   'thik achhi', 'achhi', 'mo pakhare achhi', 'hau',
+  // Bengali
+  'হ্যাঁ', 'হ্যা', 'জি', 'জি হ্যাঁ', 'হ্যাঁ জি', 'ঠিক আছে', 'ঠিক', 'সঠিক', 'আছে', 'আমার আছে', 'অবশ্যই', 'চলবে',
+  'hyaa', 'hae', 'thik achhe', 'achhe', 'amar achhe',
   'yes', 'yeah', 'yea', 'ya', 'yep', 'yup', 'sure', 'definitely', 'of course', 'ok', 'okay',
   'right', 'correct', 'true', 'affirmative', 'yes please', 'yes i do', 'i do', 'i have', 'it is', 'that is right', 'thats right', 'have',
 ];
@@ -25,6 +28,9 @@ export const NO_WORDS = [
   'mere paas nahi', 'mere paas nahi hai', 'paas nahi hai', 'koi nahi', 'kuch nahi', 'bilkul nahi', 'nahi mila', 'nahi bana',
   'ନା', 'ନାହିଁ', 'ନାହିଁ ନାହିଁ', 'ନାହିଁ ନା', 'ଭୁଲ୍', 'ମୋ ପାଖରେ ନାହିଁ', 'କିଛି ନାହିଁ', 'କେହି ନାହିଁ', 'ହୋଇନାହିଁ',
   'nahin', 'bhul', 'nahi na', 'mo pakhare nahin', 'kichi nahin',
+  // Bengali
+  'না', 'নাহ', 'নেই', 'নয়', 'ভুল', 'আমার নেই', 'কিছু নেই', 'কেউ না', 'হয়নি', 'পাইনি', 'নেই নেই',
+  'na', 'nah', 'nei', 'noy', 'bhul', 'amar nei', 'kichu nei', 'hoyni',
   'no', 'nope', 'nah', 'not', 'wrong', 'never', 'don\'t', 'dont', 'do not', 'did not', 'didn\'t', 'didnt',
   'haven\'t', 'havent', 'have not', 'don\'t have', 'dont have', 'do not have', 'i don\'t', 'i do not',
   'none', 'nothing', 'not at all', 'not really', 'negative', 'no way',
@@ -95,6 +101,16 @@ export const NUMBER_WORDS: Record<string, number> = {
   ପଚାଶ: 50, ଷାଠିଏ: 60, ସତୁରି: 70, ଅଶୀ: 80, ନବେ: 90,
   // Odia romanised
   kodhie: 20, tirish: 30, chalish: 40, pachash: 50, sathie: 60,
+  // Bengali 1..17
+  এক: 1, দুই: 2, তিন: 3, চার: 4, পাঁচ: 5, ছয়: 6, সাত: 7, আট: 8, নয়: 9, দশ: 10,
+  এগারো: 11, বারো: 12, তেরো: 13, চোদ্দ: 14, পনেরো: 15, ষোলো: 16, সতেরো: 17,
+  // Bengali 18..90
+  আঠারো: 18, উনিশ: 19, কুড়ি: 20, একুশ: 21, বাইশ: 22, তেইশ: 23, চব্বিশ: 24,
+  পঁচিশ: 25, ছাব্বিশ: 26, সাতাশ: 27, আঠাশ: 28, উনত্রিশ: 29, ত্রিশ: 30,
+  একত্রিশ: 31, বত্রিশ: 32, তেত্রিশ: 33, চৌত্রিশ: 34, পঁয়ত্রিশ: 35, ছত্রিশ: 36,
+  সাতত্রিশ: 37, আটত্রিশ: 38, উনচল্লিশ: 39, চল্লিশ: 40, একচল্লিশ: 41, বিয়াল্লিশ: 42,
+  তেতাল্লিশ: 43, চুয়াল্লিশ: 44, পঁয়তাল্লিশ: 45, ছেচল্লিশ: 46, সাতচল্লিশ: 47,
+  আটচল্লিশ: 48, উনপঞ্চাশ: 49, পঞ্চাশ: 50, ষাট: 60, সত্তর: 70, আশি: 80, নব্বই: 90,
 };
 
 export type EventCode = 'DEATH_IN_FAMILY' | 'GIRL_IN_SCHOOL' | 'DISABILITY_ILLNESS';
@@ -109,6 +125,9 @@ export const EVENT_KEYWORDS: Record<EventCode, string[]> = {
     'lost my husband', 'husband is gone', 'breadwinner', 'funeral',
     'ମୃତ୍ୟୁ', 'ମରିଗଲେ', 'ମରିଗଲା', 'ବିଧବା', 'ଦେହାନ୍ତ', 'ସ୍ୱର୍ଗବାସ', 'ଗତକାଲି ଚାଲିଗଲେ',
     'ସ୍ୱାମୀ ନାହାନ୍ତି', 'ସ୍ୱାମୀ ଚାଲିଗଲେ', 'ଚାଲିଗଲେ', 'swami nahanti', 'swami chaligale', 'mrutyu', 'bidhaba',
+    // Bengali
+    'মৃত্যু', 'মারা গেছে', 'মারা গেছেন', 'বিধবা', 'স্বামী মারা গেছেন', 'স্বামী নেই', 'চলে গেছেন', 'দেহান্ত', 'প্রয়াত',
+    'swami mara gechen', 'bidhoba', 'mrityu', 'mara geche',
   ],
   GIRL_IN_SCHOOL: [
     'बेटी', 'बच्ची', 'लड़की', 'स्कूल', 'पढ़ाई', 'पढ़ रही', 'पढ़ती', 'कक्षा', 'छात्रा', 'छात्रवृत्ति', 'स्कॉलरशिप', 'दाखिला', 'नामांकन',
@@ -116,6 +135,9 @@ export const EVENT_KEYWORDS: Record<EventCode, string[]> = {
     'daughter', 'girl', 'studying', 'study', 'studies', 'student', 'college', 'schooling', 'education', 'scholarship',
     'ଝିଅ', 'ଝିଅଟି', 'ସ୍କୁଲ', 'ପାଠ', 'ପଢ଼ୁଛି', 'ପାଠପଢ଼ା', 'ଶ୍ରେଣୀ', 'ଛାତ୍ରୀ', 'ବୃତ୍ତି', 'ଛାତ୍ରବୃତ୍ତି',
     'jhia', 'padhuchi', 'patha',
+    // Bengali
+    'মেয়ে', 'কন্যা', 'ছাত্রী', 'স্কুল', 'পড়াশোনা', 'পড়ছে', 'ক্লাস', 'শ্রেণী', 'বৃত্তি', 'ছাত্রবৃত্তি',
+    'meye', 'konnya', 'chhatri', 'porashona', 'porche',
   ],
   DISABILITY_ILLNESS: [
     'विकलांग', 'विकलांगता', 'दिव्यांग', 'अपंग', 'अपाहिज', 'निःशक्त', 'बीमार', 'बीमारी', 'अस्वस्थ', 'तबीयत',
@@ -126,21 +148,26 @@ export const EVENT_KEYWORDS: Record<EventCode, string[]> = {
     'cancer', 'kidney', 'tuberculosis', 'bedridden', 'chronic', 'medical', 'treatment', 'hospital', 'surgery', 'wheelchair',
     'ଦିବ୍ୟାଙ୍ଗ', 'ଅକ୍ଷମ', 'ଅସୁସ୍ଥ', 'ବେମାର', 'ବେମାରୀ', 'ପକ୍ଷାଘାତ', 'ଦୃଷ୍ଟିହୀନ', 'ରୋଗ', 'ରୋଗୀ', 'ଚିକିତ୍ସା', 'ଔଷଧ', 'ଡାକ୍ତରଖାନା',
     'dibyanga', 'asustha', 'bemari', 'roga', 'chikitsa',
+    // Bengali
+    'প্রতিবন্ধী', 'বিকলাঙ্গ', 'দিব্যাঙ্গ', 'অসুস্থ', 'রোগ', 'রোগী', 'চিকিৎসা', 'হাসপাতাল', 'অপারেশন', 'পক্ষাঘাত',
+    'অন্ধ', 'বধির', 'বোবা', 'ক্যান্সার', 'কিডনি', 'যক্ষ্মা', 'মানসিক',
+    'protibondhi', 'bikalango', 'osustho', 'rog', 'chikitsha', 'haspataal',
   ],
 };
 
 /** Used on the "which part is wrong?" step. */
 export const FACT_KEYWORDS: Record<string, string[]> = {
-  age: ['उम्र', 'उमर', 'साल', 'वर्ष', 'age', 'umar', 'saal', 'years', 'old', 'ବୟସ', 'ବର୍ଷ'],
-  district: ['जिला', 'ज़िला', 'गाँव', 'गांव', 'शहर', 'district', 'jila', 'zila', 'gaon', 'place', 'city', 'town', 'ଜିଲ୍ଲା', 'ଗାଁ'],
+  age: ['उम्र', 'उमर', 'साल', 'वर्ष', 'age', 'umar', 'saal', 'years', 'old', 'ବୟସ', 'ବର୍ଷ', 'বয়স', 'বছর'],
+  district: ['जिला', 'ज़िला', 'गाँव', 'गांव', 'शहर', 'district', 'jila', 'zila', 'gaon', 'place', 'city', 'town', 'ଜିଲ୍ଲା', 'ଗାଁ', 'জেলা', 'গ্রাম'],
   events: [
     'परिवार', 'पति', 'बेटी', 'बीमारी', 'विकलांग', 'family', 'husband', 'daughter', 'illness', 'disability', 'event', 'situation',
-    'ପରିବାର', 'ସ୍ୱାମୀ', 'ଝିଅ', 'ବେମାରୀ',
+    'ପରିବାର', 'ସ୍ୱାମୀ', 'ଝିଅ', 'ବେମାରୀ', 'পরিবার', 'স্বামী', 'মেয়ে', 'রোগ',
   ],
 };
 
 export const LANG_NAMES: Record<Lang, Record<Lang, string>> = {
-  en: { en: 'English', hi: 'Hindi', or: 'Odia' },
-  hi: { en: 'अंग्रेज़ी', hi: 'हिंदी', or: 'ओड़िया' },
-  or: { en: 'ଇଂରାଜୀ', hi: 'ହିନ୍ଦୀ', or: 'ଓଡ଼ିଆ' },
+  en: { en: 'English', hi: 'Hindi', or: 'Odia', bn: 'Bengali' },
+  hi: { en: 'अंग्रेज़ी', hi: 'हिंदी', or: 'ओड़िया', bn: 'बांग्ला' },
+  or: { en: 'ଇଂରାଜୀ', hi: 'ହିନ୍ଦୀ', or: 'ଓଡ଼ିଆ', bn: 'ବାଂଲା' },
+  bn: { en: 'ইংরেজি', hi: 'হিন্দি', or: 'ওড়িয়া', bn: 'বাংলা' },
 };

@@ -1,8 +1,9 @@
 import en from './en.json';
 import hi from './hi.json';
 import or from './or.json';
+import bn from './bn.json';
 
-export type Lang = 'hi' | 'or' | 'en';
+export type Lang = 'hi' | 'or' | 'bn' | 'en';
 
 export interface LanguageMeta {
   code: Lang;
@@ -18,6 +19,7 @@ export interface LanguageMeta {
 export const LANGUAGES: LanguageMeta[] = [
   { code: 'hi', native: 'हिन्दी', latin: 'Hindi', locale: 'hi-IN', mark: 'हि', dir: 'ltr' },
   { code: 'or', native: 'ଓଡ଼ିଆ', latin: 'Odia', locale: 'or-IN', mark: 'ଓ', dir: 'ltr' },
+  { code: 'bn', native: 'বাংলা', latin: 'Bengali', locale: 'bn-IN', mark: 'বা', dir: 'ltr' },
   { code: 'en', native: 'English', latin: 'English', locale: 'en-IN', mark: 'En', dir: 'ltr' },
 ];
 
@@ -27,10 +29,11 @@ const PACKS: Record<Lang, Record<string, string>> = {
   en: en as Record<string, string>,
   hi: hi as Record<string, string>,
   or: or as Record<string, string>,
+  bn: bn as Record<string, string>,
 };
 
 export function isLang(value: unknown): value is Lang {
-  return value === 'hi' || value === 'or' || value === 'en';
+  return value === 'hi' || value === 'or' || value === 'bn' || value === 'en';
 }
 
 export function languageMeta(lang: Lang): LanguageMeta {

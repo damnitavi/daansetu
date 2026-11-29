@@ -1,95 +1,129 @@
 {
-  "_note": "PLACEHOLDER DATA. where_to_get must be verified at the Gram Panchayat / block level before real use.",
+  "_note": "where_to_get must be verified at the Gram Panchayat / block level before real use.",
   "death_certificate": {
     "name": {
       "en": "Death certificate",
       "hi": "मृत्यु प्रमाण पत्र",
-      "or": "ମୃତ୍ୟୁ ପ୍ରମାଣପତ୍ର"
+      "or": "ମୃତ୍ୟୁ ପ୍ରମାଣପତ୍ର",
+      "bn": "মৃত্যু সনদ"
     },
     "where_to_get": {
       "en": "from the Gram Panchayat or municipal office",
       "hi": "ग्राम पंचायत या नगरपालिका कार्यालय से",
-      "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ କିମ୍ବା ପୌରାନଗରୀ ଅଫିସରୁ"
+      "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ କିମ୍ବା ପୌରାନଗରୀ ଅଫିସରୁ",
+      "bn": "গ্রাম পঞ্চায়েত বা পৌরসভা অফিস থেকে"
     }
   },
   "aadhaar": {
-    "name": { "en": "Aadhaar card", "hi": "आधार कार्ड", "or": "ଆଧାର କାର୍ଡ" },
+    "name": {
+      "en": "Aadhaar card",
+      "hi": "आधार कार्ड",
+      "or": "ଆଧାର କାର୍ଡ",
+      "bn": "আধার কার্ড"
+    },
     "where_to_get": {
       "en": "from any Aadhaar enrolment centre",
       "hi": "किसी भी आधार नामांकन केंद्र से",
-      "or": "ଯେକୌଣସି ଆଧାର ନାମଲେଖା କେନ୍ଦ୍ରରୁ"
+      "or": "ଯେକୌଣସି ଆଧାର ନାମଲେଖା କେନ୍ଦ୍ରରୁ",
+      "bn": "যেকোনো আধার নথিভুক্তি কেন্দ্র থেকে"
     }
   },
   "bank_passbook": {
-    "name": { "en": "Bank passbook", "hi": "बैंक पासबुक", "or": "ବ୍ୟାଙ୍କ ପାସବୁକ" },
+    "name": {
+      "en": "Bank passbook",
+      "hi": "बैंक पासबुक",
+      "or": "ବ୍ୟାଙ୍କ ପାସବୁକ",
+      "bn": "ব্যাঙ্ক পাসবুক"
+    },
     "where_to_get": {
       "en": "from your bank branch",
       "hi": "अपनी बैंक शाखा से",
-      "or": "ଆପଣଙ୍କ ବ୍ୟାଙ୍କ ଶାଖାରୁ"
+      "or": "ଆପଣଙ୍କ ବ୍ୟାଙ୍କ ଶାଖାରୁ",
+      "bn": "আপনার ব্যাঙ্ক শাখা থেকে"
     }
   },
   "residence_proof": {
-    "name": { "en": "Residence proof", "hi": "निवास प्रमाण", "or": "ବାସସ୍ଥାନ ପ୍ରମାଣ" },
+    "name": {
+      "en": "Residence proof",
+      "hi": "निवास प्रमाण",
+      "or": "ବାସସ୍ଥାନ ପ୍ରମାଣ",
+      "bn": "বাসস্থানের প্রমাণ"
+    },
     "where_to_get": {
       "en": "from the Gram Panchayat or ward office",
       "hi": "ग्राम पंचायत या वार्ड कार्यालय से",
-      "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ କିମ୍ବା ୱାର୍ଡ ଅଫିସରୁ"
+      "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ କିମ୍ବା ୱାର୍ଡ ଅଫିସରୁ",
+      "bn": "গ্রাম পঞ্চায়েত বা ওয়ার্ড অফিস থেকে"
     }
   },
   "ration_or_bpl_card": {
     "name": {
       "en": "Ration or BPL card",
       "hi": "राशन या बीपीएल कार्ड",
-      "or": "ରାସନ କିମ୍ବା ବିପିଏଲ କାର୍ଡ"
+      "or": "ରାସନ କିମ୍ବା ବିପିଏଲ କାର୍ଡ",
+      "bn": "রেশন বা বিপিএল কার্ড"
     },
     "where_to_get": {
       "en": "from the block supply office",
       "hi": "ब्लॉक आपूर्ति कार्यालय से",
-      "or": "ବ୍ଲକ ଯୋଗାଣ ଅଫିସରୁ"
+      "or": "ବ୍ଲକ ଯୋଗାଣ ଅଫିସରୁ",
+      "bn": "ব্লক সরবরাহ অফিস থেকে"
     }
   },
   "age_proof": {
-    "name": { "en": "Age proof", "hi": "उम्र का प्रमाण", "or": "ବୟସ ପ୍ରମାଣ" },
+    "name": {
+      "en": "Age proof",
+      "hi": "उम्र का प्रमाण",
+      "or": "ବୟସ ପ୍ରମାଣ",
+      "bn": "বয়সের প্রমাণ"
+    },
     "where_to_get": {
       "en": "from the school, hospital or Gram Panchayat",
       "hi": "स्कूल, अस्पताल या ग्राम पंचायत से",
-      "or": "ବିଦ୍ୟାଳୟ, ଡାକ୍ତରଖାନା କିମ୍ବା ଗ୍ରାମ ପଞ୍ଚାୟତରୁ"
+      "or": "ବିଦ୍ୟାଳୟ, ଡାକ୍ତରଖାନା କିମ୍ବା ଗ୍ରାମ ପଞ୍ଚାୟତରୁ",
+      "bn": "স্কুল, হাসপাতাল বা গ্রাম পঞ্চায়েত থেকে"
     }
   },
   "school_enrolment_certificate": {
     "name": {
       "en": "School enrolment certificate",
       "hi": "स्कूल नामांकन प्रमाण",
-      "or": "ବିଦ୍ୟାଳୟ ନାମଲେଖା ପ୍ରମାଣ"
+      "or": "ବିଦ୍ୟାଳୟ ନାମଲେଖା ପ୍ରମାଣ",
+      "bn": "স্কুল ভর্তির সনদ"
     },
     "where_to_get": {
       "en": "from the school office",
       "hi": "स्कूल कार्यालय से",
-      "or": "ବିଦ୍ୟାଳୟ ଅଫିସରୁ"
+      "or": "ବିଦ୍ୟାଳୟ ଅଫିସରୁ",
+      "bn": "স্কুল অফিস থেকে"
     }
   },
   "disability_certificate": {
     "name": {
       "en": "Disability certificate",
       "hi": "विकलांगता प्रमाण पत्र",
-      "or": "ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣପତ୍ର"
+      "or": "ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣପତ୍ର",
+      "bn": "প্রতিবন্ধী সার্টিফিকেট"
     },
     "where_to_get": {
       "en": "from the district medical board",
       "hi": "ज़िला चिकित्सा बोर्ड से",
-      "or": "ଜିଲ୍ଲା ଡାକ୍ତରୀ ବୋର୍ଡରୁ"
+      "or": "ଜିଲ୍ଲା ଡାକ୍ତରୀ ବୋର୍ଡରୁ",
+      "bn": "জেলা মেডিকেল বোর্ড থেকে"
     }
   },
   "income_certificate": {
     "name": {
       "en": "Income certificate",
       "hi": "आय प्रमाण पत्र",
-      "or": "ଆୟ ପ୍ରମାଣପତ୍ର"
+      "or": "ଆୟ ପ୍ରମାଣପତ୍ର",
+      "bn": "আয়ের সনদ"
     },
     "where_to_get": {
       "en": "from the Tehsil or block office",
       "hi": "तहसील या ब्लॉक कार्यालय से",
-      "or": "ତହସିଲ କିମ୍ବା ବ୍ଲକ ଅଫିସରୁ"
+      "or": "ତହସିଲ କିମ୍ବା ବ୍ଲକ ଅଫିସରୁ",
+      "bn": "তহশিল বা ব্লক অফিস থেকে"
     }
   }
 }
