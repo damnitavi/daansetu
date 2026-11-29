@@ -24,11 +24,23 @@ const REASONS: Record<string, Builder> = {
     if (lang === 'bn') return `আপনার বয়স ${value} বছর বা তার কম`;
     return `you are ${value} or younger`;
   },
-  'district>in': (_c, lang) => {
-    if (lang === 'hi') return 'आप ओडिशा में रहते हैं';
-    if (lang === 'or') return 'ଆପଣ ଓଡ଼ିଶାରେ ରୁହନ୍ତି';
-    if (lang === 'bn') return 'আপনি ওড়িশায় থাকেন';
-    return 'you live in Odisha';
+  'district>in': (c, lang) => {
+    if (c.value === 'ALL_WB') {
+      if (lang === 'hi') return 'आप पश्चिम बंगाल में रहते हैं';
+      if (lang === 'or') return 'ଆପଣ ପଶ୍ଚିମବଙ୍ଗରେ ରୁହନ୍ତି';
+      if (lang === 'bn') return 'আপনি পশ্চিমবঙ্গে থাকেন';
+      return 'you live in West Bengal';
+    }
+    if (c.value === 'ALL_ODISHA') {
+      if (lang === 'hi') return 'आप ओडिशा में रहते हैं';
+      if (lang === 'or') return 'ଆପଣ ଓଡ଼ିଶାରେ ରୁହନ୍ତି';
+      if (lang === 'bn') return 'আপনি ওড়িশায় থাকেন';
+      return 'you live in Odisha';
+    }
+    if (lang === 'hi') return 'आप भारत में रहते हैं';
+    if (lang === 'or') return 'ଆପଣ ଭାରତରେ ରୁହନ୍ତି';
+    if (lang === 'bn') return 'আপনি ভারতে থাকেন';
+    return 'you live in India';
   },
   'has_bank_account>==': (_c, lang) => {
     if (lang === 'hi') return 'आपका बैंक खाता है';

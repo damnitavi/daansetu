@@ -1,4 +1,5 @@
 import raw from './rules.json';
+import { districtById } from '../understand/districts';
 import type { FactKey, Facts } from '../understand/facts';
 import type { EventCode } from '../understand/lexicons';
 import type { Lang } from '../i18n';
@@ -44,9 +45,15 @@ export interface Evaluation {
 function compare(actual: unknown, condition: Condition): boolean {
   const { op, value } = condition;
   if (op === 'in') {
-    if (value === 'ALL_ODISHA') {
-      // Every fact-checked district in this build is in Odisha.
+    const d = districtById(typeof actual === 'string' ? actual : null);
+    if (value === 'ALL_INDIA') {
       return typeof actual === 'string' && actual.length > 0;
+    }
+    if (value === 'ALL_ODISHA') {
+      return d?.state === 'OD';
+    }
+    if (value === 'ALL_WB') {
+      return d?.state === 'WB';
     }
     return actual === value;
   }

@@ -5,7 +5,7 @@ import type { Facts, FactKey } from '../understand/facts';
 
 function satisfyingFact(condition: Condition): unknown {
   if (typeof condition.value === 'boolean') return condition.value;
-  if (condition.op === 'in') return 'Khordha';
+  if (condition.op === 'in') return condition.value === 'ALL_WB' ? 'Kolkata' : 'Khordha';
   const value = Number(condition.value);
   if (condition.op === '>=') return value;
   if (condition.op === '<=') return value;
@@ -87,6 +87,28 @@ describe('ranking and documents', () => {
     const results = rankResults(['DEATH_IN_FAMILY'], widowFacts, 3);
     expect(results.all.length).toBeLessThanOrEqual(3);
     expect(results.all.every((evaluation) => evaluation.verdict === 'eligible')).toBe(true);
+  });
+
+  it('filters state schemes by district while keeping central India schemes', () => {
+    const wbResults = rankResults(
+      ['DEATH_IN_FAMILY'],
+      { age: 45, district: 'Kolkata', has_bank_account: true },
+      10,
+    );
+    const wbIds = wbResults.all.map((e) => e.rule.id);
+    expect(wbIds).toContain('ignwps_widow_pension');
+    expect(wbIds).toContain('wb_widow_pension');
+    expect(wbIds).toContain('wb_annapurna_yojana');
+
+    const odResults = rankResults(
+      ['DEATH_IN_FAMILY'],
+      { age: 45, district: 'Khordha', has_bank_account: true },
+      10,
+    );
+    const odIds = odResults.all.map((e) => e.rule.id);
+    expect(odIds).toContain('ignwps_widow_pension');
+    expect(odIds).not.toContain('wb_widow_pension');
+    expect(odIds).not.toContain('wb_annapurna_yojana');
   });
 
   it('counts what is hidden for the "see more" tap', () => {

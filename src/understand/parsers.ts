@@ -128,7 +128,7 @@ export function parseDistrict(text: string): DistrictMatch | null {
 
   const candidates: { district: District; variant: string }[] = [];
   for (const district of DISTRICTS) {
-    for (const variant of [district.en, district.id, district.hi, district.or, ...district.variants]) {
+    for (const variant of [district.en, district.id, district.hi, district.or, district.bn, ...district.variants]) {
       const needle = normalize(variant);
       if (needle) candidates.push({ district, variant: needle });
     }
@@ -139,9 +139,9 @@ export function parseDistrict(text: string): DistrictMatch | null {
       return { district: candidate.district, distance: 0, weak: false };
     }
   }
-  // Containment: "main khordha mein rehti hoon".
+  // Containment: "main khordha mein rehti hoon" or "আমি কলকাতায় থাকি".
   for (const candidate of candidates) {
-    if (candidate.variant.length >= 4 && norm.includes(candidate.variant)) {
+    if (candidate.variant.length >= 3 && norm.includes(candidate.variant)) {
       return { district: candidate.district, distance: 0, weak: false };
     }
   }

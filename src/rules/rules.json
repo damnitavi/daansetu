@@ -18,18 +18,38 @@
         "bn": "40–79 বছর বয়সী বিপিএল বিধবাদের জন্য মাসে ₹300 পেনশন, 80 বছর বয়স থেকে ₹500।"
       },
       "conditions": [
-        { "fact": "age", "op": ">=", "value": 40 },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "age",
+          "op": ">=",
+          "value": 40
+        },
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["death_certificate", "aadhaar", "bank_passbook", "age_proof", "ration_or_bpl_card"],
+      "documents": [
+        "death_certificate",
+        "aadhaar",
+        "bank_passbook",
+        "age_proof",
+        "ration_or_bpl_card"
+      ],
       "where_to_apply": {
-        "en": "Block office, CSC centre, or state social welfare portal",
-        "hi": "ब्लॉक कार्यालय, सीएससी केंद्र या राज्य सामाजिक कल्याण पोर्टल",
-        "or": "ବ୍ଲକ ଅଫିସ, ସିଏସସି କେନ୍ଦ୍ର କିମ୍ବା ରାଜ୍ୟ ସାମାଜିକ କଲ୍ୟାଣ ପୋର୍ଟାଲ",
-        "bn": "ব্লক অফিস, সিএসসি কেন্দ্র বা রাজ্য সমাজকল্যাণ পোর্টাল"
+        "en": "Block office, CSC centre, or NSAP portal (nsap.dord.gov.in)",
+        "hi": "ब्लॉक कार्यालय, सीएससी केंद्र या NSAP पोर्टल (nsap.dord.gov.in)",
+        "or": "ବ୍ଲକ ଅଫିସ, ସିଏସସି କେନ୍ଦ୍ର କିମ୍ବା NSAP ପୋର୍ଟାଲ (nsap.dord.gov.in)",
+        "bn": "ব্লক অফিস, সিএসসি কেন্দ্র বা NSAP পোর্টাল (nsap.dord.gov.in)"
       },
-      "source_url": "https://nsap.nic.in/",
-      "last_verified": "2026-11-01",
+      "source_url": "https://nsap.dord.gov.in/",
+      "last_verified": "2026-11-29",
       "verified": true
     },
     {
@@ -49,18 +69,34 @@
         "bn": "পরিবারের প্রধান উপার্জনকারী (18–59 বছর) মারা গেলে বিপিএল পরিবারকে এককালীন ₹20,000।"
       },
       "conditions": [
-        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["death_certificate", "aadhaar", "bank_passbook", "ration_or_bpl_card", "income_certificate", "age_proof"],
+      "documents": [
+        "death_certificate",
+        "aadhaar",
+        "bank_passbook",
+        "ration_or_bpl_card",
+        "income_certificate",
+        "age_proof"
+      ],
       "where_to_apply": {
-        "en": "District Social Welfare Officer or block office",
-        "hi": "जिला समाज कल्याण अधिकारी या ब्लॉक कार्यालय",
-        "or": "ଜିଲ୍ଲା ସମାଜ କଲ୍ୟାଣ ଅଧିକାରୀ କିମ୍ବା ବ୍ଲକ ଅଫିସ",
-        "bn": "জেলা সমাজকল্যাণ কর্মকর্তা বা ব্লক অফিস"
+        "en": "District Social Welfare Officer, block office, or NSAP portal (nsap.dord.gov.in)",
+        "hi": "जिला समाज कल्याण अधिकारी, ब्लॉक कार्यालय या NSAP पोर्टल (nsap.dord.gov.in)",
+        "or": "ଜିଲ୍ଲା ସମାଜ କଲ୍ୟାଣ ଅଧିକାରୀ, ବ୍ଲକ ଅଫିସ କିମ୍ବା NSAP ପୋର୍ଟାଲ (nsap.dord.gov.in)",
+        "bn": "জেলা সমাজকল্যাণ কর্মকর্তা, ব্লক অফিস বা NSAP পোর্টাল (nsap.dord.gov.in)"
       },
-      "source_url": "https://nsap.nic.in/",
-      "last_verified": "2026-11-01",
+      "source_url": "https://www.myscheme.gov.in/schemes/nfbs",
+      "last_verified": "2026-11-29",
       "verified": true
     },
     {
@@ -80,18 +116,32 @@
         "bn": "বাড়ি নির্মাণ বা কেনার জন্য আর্থিক সহায়তা। PMAY-U 2.0-এ বিধবা ও একক মহিলাদের অগ্রাধিকার।"
       },
       "conditions": [
-        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["aadhaar", "bank_passbook", "income_certificate", "residence_proof"],
+      "documents": [
+        "aadhaar",
+        "bank_passbook",
+        "income_certificate",
+        "residence_proof"
+      ],
       "where_to_apply": {
-        "en": "Block office or PMAY portal (pmaymis.gov.in)",
-        "hi": "ब्लॉक कार्यालय या PMAY पोर्टल (pmaymis.gov.in)",
-        "or": "ବ୍ଲକ ଅଫିସ କିମ୍ବା PMAY ପୋର୍ଟାଲ (pmaymis.gov.in)",
-        "bn": "ব্লক অফিস বা PMAY পোর্টাল (pmaymis.gov.in)"
+        "en": "Block office or PMAY-U 2.0 portal (pmay-urban.gov.in)",
+        "hi": "ब्लॉक कार्यालय या PMAY-U 2.0 पोर्टल (pmay-urban.gov.in)",
+        "or": "ବ୍ଲକ ଅଫିସ କିମ୍ବା PMAY-U 2.0 ପୋର୍ଟାଲ (pmay-urban.gov.in)",
+        "bn": "ব্লক অফিস বা PMAY-U 2.0 পোর্টাল (pmay-urban.gov.in)"
       },
-      "source_url": "https://pmaymis.gov.in/",
-      "last_verified": "2026-11-01",
+      "source_url": "https://pmay-urban.gov.in/",
+      "last_verified": "2026-11-29",
       "verified": true
     },
     {
@@ -111,18 +161,39 @@
         "bn": "পশ্চিমবঙ্গে স্থায়ীভাবে বসবাসকারী বিপিএল বিধবাদের জন্য মাসে ₹750–1,500 পেনশন।"
       },
       "conditions": [
-        { "fact": "age", "op": ">=", "value": 18 },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "age",
+          "op": ">=",
+          "value": 18
+        },
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_WB"
+        }
       ],
-      "documents": ["death_certificate", "aadhaar", "bank_passbook", "ration_or_bpl_card", "residence_proof", "income_certificate"],
+      "documents": [
+        "death_certificate",
+        "aadhaar",
+        "bank_passbook",
+        "ration_or_bpl_card",
+        "residence_proof",
+        "income_certificate"
+      ],
       "where_to_apply": {
-        "en": "Block Development Officer (rural) or Sub-Divisional Officer (urban) using free Form-P",
-        "hi": "ब्लॉक विकास अधिकारी (ग्रामीण) या उप-विभाग अधिकारी (शहरी) – निःशुल्क फॉर्म-P",
-        "or": "ବ୍ଲକ ଡେଭଲପମେଣ୍ଟ ଅଫିସର (ଗ୍ରାମୀଣ) ବା ଉପ-ବିଭାଗ ଅଧିକାରୀ (ସହରୀ) – ମାଗଣା ଫର୍ମ-P",
-        "bn": "ব্লক ডেভেলপমেন্ট অফিসার (গ্রামীণ) বা মহকুমা আধিকারিক (শহর) – বিনামূল্যে ফর্ম-P"
+        "en": "Block Development Officer (rural), Sub-Divisional Officer (urban), or Samarth portal (samarth.wb.gov.in)",
+        "hi": "ब्लॉक विकास अधिकारी (ग्रामीण), उप-विभाग अधिकारी (शहरी) या समर्थ पोर्टल (samarth.wb.gov.in)",
+        "or": "ବ୍ଲକ ଡେଭଲପମେଣ୍ଟ ଅଫିସର (ଗ୍ରାମୀଣ), ଉପ-ବିଭାଗ ଅଧିକାରୀ (ସହରୀ) ବା ସମର୍ଥ ପୋର୍ଟାଲ",
+        "bn": "ব্লক ডেভেলপমেন্ট অফিসার (গ্রামীণ), মহকুমা আধিকারিক (শহর) বা সমর্থ পোর্টাল (samarth.wb.gov.in)"
       },
-      "source_url": "https://jaibangla.wb.gov.in/",
-      "last_verified": "2026-11-01",
+      "source_url": "https://samarth.wb.gov.in/",
+      "last_verified": "2026-11-29",
       "verified": true
     },
     {
@@ -142,11 +213,34 @@
         "bn": "পশ্চিমবঙ্গের 25–60 বছর বয়সী মহিলাদের সরাসরি ব্যাঙ্ক অ্যাকাউন্টে মাসে ₹3,000 (জুন 2026 থেকে)। লক্ষ্মীর ভান্ডারের সাথে পাওয়া যাবে না।"
       },
       "conditions": [
-        { "fact": "age", "op": ">=", "value": 25 },
-        { "fact": "age", "op": "<=", "value": 60 },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "age",
+          "op": ">=",
+          "value": 25
+        },
+        {
+          "fact": "age",
+          "op": "<=",
+          "value": 60
+        },
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_WB"
+        }
       ],
-      "documents": ["aadhaar", "bank_passbook", "residence_proof", "age_proof"],
+      "documents": [
+        "aadhaar",
+        "bank_passbook",
+        "residence_proof",
+        "age_proof"
+      ],
       "where_to_apply": {
         "en": "Gram Panchayat, municipality office, or Annapurna camp. Free forms available.",
         "hi": "ग्राम पंचायत, नगर पालिका कार्यालय या अन्नपूर्णा शिविर। फॉर्म निःशुल्क।",
@@ -174,18 +268,31 @@
         "bn": "গ্রামীণ পরিবারকে বছরে 100 দিন পারিশ্রমিক কাজের গ্যারান্টি। মজুরি সরাসরি ব্যাঙ্ক/ডাকঘর অ্যাকাউন্টে।"
       },
       "conditions": [
-        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["aadhaar", "bank_passbook", "residence_proof"],
+      "documents": [
+        "aadhaar",
+        "bank_passbook",
+        "residence_proof"
+      ],
       "where_to_apply": {
         "en": "Gram Panchayat – apply for a job card",
         "hi": "ग्राम पंचायत – जॉब कार्ड के लिए आवेदन करें",
         "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ – ଜବ କାର୍ଡ ପାଇଁ ଆବେଦନ",
         "bn": "গ্রাম পঞ্চায়েত – জব কার্ডের জন্য আবেদন করুন"
       },
-      "source_url": "https://nrega.nic.in/",
-      "last_verified": "2026-11-01",
+      "source_url": "https://nrega.dord.gov.in/",
+      "last_verified": "2026-11-29",
       "verified": true
     },
     {
@@ -205,11 +312,34 @@
         "bn": "শ্রেণী 1 থেকে 8-এ পড়া মেয়েদের জন্য বার্ষিক স্কুল সহায়তা। বই, পোশাক ও পড়াশোনার সামগ্রী অন্তর্ভুক্ত।"
       },
       "conditions": [
-        { "fact": "daughter_in_school", "op": "==", "value": true },
-        { "fact": "daughter_class", "op": "<=", "value": 8 },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "daughter_in_school",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "daughter_class",
+          "op": "<=",
+          "value": 8
+        },
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["school_enrolment_certificate", "aadhaar", "bank_passbook", "residence_proof"],
+      "documents": [
+        "school_enrolment_certificate",
+        "aadhaar",
+        "bank_passbook",
+        "residence_proof"
+      ],
       "where_to_apply": {
         "en": "School head teacher or block education office",
         "hi": "स्कूल के प्रधान अध्यापक या ब्लॉक शिक्षा कार्यालय",
@@ -237,11 +367,33 @@
         "bn": "শ্রেণী 9 থেকে 12-এর মেয়েদের জন্য বার্ষিক বৃত্তি। ফি, পোশাক ও পরীক্ষার খরচে সাহায্য।"
       },
       "conditions": [
-        { "fact": "daughter_in_school", "op": "==", "value": true },
-        { "fact": "daughter_class", "op": ">=", "value": 9 },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "daughter_in_school",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "daughter_class",
+          "op": ">=",
+          "value": 9
+        },
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["school_enrolment_certificate", "bank_passbook", "aadhaar"],
+      "documents": [
+        "school_enrolment_certificate",
+        "bank_passbook",
+        "aadhaar"
+      ],
       "where_to_apply": {
         "en": "School head teacher or National Scholarship Portal (scholarships.gov.in)",
         "hi": "स्कूल के प्रधान अध्यापक या राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in)",
@@ -269,19 +421,43 @@
         "bn": "13–18 বছর বয়সী স্কুলের মেয়েদের জন্য বার্ষিক অনুদান, 18 বছরে এককালীন অনুদান যদি অবিবাহিত ও পড়াশোনায়। 2018 সাল থেকে আয়ের সীমা নেই।"
       },
       "conditions": [
-        { "fact": "daughter_in_school", "op": "==", "value": true },
-        { "fact": "daughter_class", "op": ">=", "value": 6 },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "daughter_in_school",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "daughter_class",
+          "op": ">=",
+          "value": 6
+        },
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_WB"
+        }
       ],
-      "documents": ["school_enrolment_certificate", "aadhaar", "bank_passbook", "age_proof", "residence_proof"],
+      "documents": [
+        "school_enrolment_certificate",
+        "aadhaar",
+        "bank_passbook",
+        "age_proof",
+        "residence_proof"
+      ],
       "where_to_apply": {
-        "en": "School or Kanyashree portal (wbkanyashree.gov.in)",
-        "hi": "स्कूल या कन्याश्री पोर्टल (wbkanyashree.gov.in)",
-        "or": "ସ୍କୁଲ ବା କନ୍ୟାଶ୍ରୀ ପୋର୍ଟାଲ (wbkanyashree.gov.in)",
-        "bn": "স্কুল বা কন্যাশ্রী পোর্টাল (wbkanyashree.gov.in)"
+        "en": "School or myScheme portal (myscheme.gov.in/schemes/kp-wb)",
+        "hi": "स्कूल या myScheme पोर्टल (myscheme.gov.in/schemes/kp-wb)",
+        "or": "ସ୍କୁଲ ବା myScheme ପୋର୍ଟାଲ (myscheme.gov.in/schemes/kp-wb)",
+        "bn": "স্কুল বা myScheme পোর্টাল (myscheme.gov.in/schemes/kp-wb)"
       },
-      "source_url": "https://wbkanyashree.gov.in/",
-      "last_verified": "2026-11-01",
+      "source_url": "https://www.myscheme.gov.in/schemes/kp-wb",
+      "last_verified": "2026-11-29",
       "verified": true
     },
     {
@@ -301,19 +477,42 @@
         "bn": "শংসাপত্রপ্রাপ্ত 18+ প্রতিবন্ধী ব্যক্তির জন্য মাসিক পেনশন। কেন্দ্রীয় ও রাজ্য প্রকল্প একসাথে পাওয়া যেতে পারে।"
       },
       "conditions": [
-        { "fact": "has_disability_cert", "op": "==", "value": true },
-        { "fact": "age", "op": ">=", "value": 18 },
-        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "has_disability_cert",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "age",
+          "op": ">=",
+          "value": 18
+        },
+        {
+          "fact": "has_bank_account",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["disability_certificate", "aadhaar", "bank_passbook", "residence_proof"],
+      "documents": [
+        "disability_certificate",
+        "aadhaar",
+        "bank_passbook",
+        "residence_proof"
+      ],
       "where_to_apply": {
-        "en": "Block office, social welfare desk, or NSAP portal (nsap.nic.in)",
-        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क या NSAP पोर्टल (nsap.nic.in)",
-        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ ବା NSAP ପୋର୍ଟାଲ (nsap.nic.in)",
-        "bn": "ব্লক অফিস, সমাজকল্যাণ ডেস্ক বা NSAP পোর্টাল (nsap.nic.in)"
+        "en": "Block office, social welfare desk, or NSAP portal (nsap.dord.gov.in)",
+        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क या NSAP पोर्टल (nsap.dord.gov.in)",
+        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ ବା NSAP ପୋର୍ଟାଲ (nsap.dord.gov.in)",
+        "bn": "ব্লক অফিস, সমাজকল্যাণ ডেস্ক বা NSAP পোর্টাল (nsap.dord.gov.in)"
       },
-      "source_url": "https://nsap.nic.in/",
-      "last_verified": "2026-11-01",
+      "source_url": "https://nsap.dord.gov.in/",
+      "last_verified": "2026-11-29",
       "verified": true
     },
     {
@@ -333,9 +532,17 @@
         "bn": "একটি জাতীয় কার্ড যা সারা ভারতে প্রতিবন্ধী সুবিধা খুলে দেয়। বেশিরভাগ প্রতিবন্ধী প্রকল্পের জন্য প্রয়োজনীয়।"
       },
       "conditions": [
-        { "fact": "district", "op": "in", "value": "ALL_ODISHA" }
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["aadhaar", "residence_proof", "disability_certificate"],
+      "documents": [
+        "aadhaar",
+        "residence_proof",
+        "disability_certificate"
+      ],
       "where_to_apply": {
         "en": "Block office or UDID portal (swavlambancard.gov.in)",
         "hi": "ब्लॉक कार्यालय या यूडीआईडी पोर्टल (swavlambancard.gov.in)",
@@ -363,18 +570,31 @@
         "bn": "তালিকাভুক্ত সরকারি ও বেসরকারি হাসপাতালে প্রতি পরিবারে প্রতি বছর ₹5 লক্ষ পর্যন্ত বিনামূল্যে চিকিৎসা।"
       },
       "conditions": [
-        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
-        { "fact": "has_disability_cert", "op": "==", "value": true, "soft": true }
+        {
+          "fact": "has_disability_cert",
+          "op": "==",
+          "value": true,
+          "soft": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["ration_or_bpl_card", "aadhaar", "residence_proof"],
+      "documents": [
+        "ration_or_bpl_card",
+        "aadhaar",
+        "residence_proof"
+      ],
       "where_to_apply": {
-        "en": "CSC centre, empanelled hospital, or pmjay.gov.in",
-        "hi": "सीएससी केंद्र, पैनल अस्पताल या pmjay.gov.in",
-        "or": "ସିଏସସି କେନ୍ଦ୍ର, ପ୍ୟାନେଲ ଡାକ୍ତରଖାନା ବା pmjay.gov.in",
-        "bn": "সিএসসি কেন্দ্র, তালিকাভুক্ত হাসপাতাল বা pmjay.gov.in"
+        "en": "CSC centre, empanelled hospital, or beneficiary.nha.gov.in",
+        "hi": "सीएससी केंद्र, पैनल अस्पताल या beneficiary.nha.gov.in",
+        "or": "ସିଏସସି କେନ୍ଦ୍ର, ପ୍ୟାନେଲ ଡାକ୍ତରଖାନା ବା beneficiary.nha.gov.in",
+        "bn": "সিএসসি কেন্দ্র, তালিকাভুক্ত হাসপাতাল বা beneficiary.nha.gov.in"
       },
-      "source_url": "https://pmjay.gov.in/",
-      "last_verified": "2026-11-01",
+      "source_url": "https://beneficiary.nha.gov.in/",
+      "last_verified": "2026-11-29",
       "verified": true
     },
     {
@@ -394,10 +614,22 @@
         "bn": "ALIMCO ও রাজ্য কল্যাণের মাধ্যমে হাঁটার সরঞ্জাম, হুইলচেয়ার, শ্রবণ যন্ত্র বিনামূল্যে বা কম দামে।"
       },
       "conditions": [
-        { "fact": "has_disability_cert", "op": "==", "value": true },
-        { "fact": "district", "op": "in", "value": "ALL_ODISHA" }
+        {
+          "fact": "has_disability_cert",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "district",
+          "op": "in",
+          "value": "ALL_INDIA"
+        }
       ],
-      "documents": ["disability_certificate", "aadhaar", "residence_proof"],
+      "documents": [
+        "disability_certificate",
+        "aadhaar",
+        "residence_proof"
+      ],
       "where_to_apply": {
         "en": "Block office, social welfare desk, or ALIMCO camps",
         "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क या ALIMCO शिविर",

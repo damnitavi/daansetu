@@ -94,6 +94,9 @@ describe('parseDistrict', () => {
 
   it('finds a district inside a sentence', () => {
     expect(parseDistrict('main Khordha mein rehti hoon')?.district.id).toBe('Khordha');
+    expect(parseDistrict('আমি কলকাতায় থাকি')?.district.id).toBe('Kolkata');
+    expect(parseDistrict('হাওড়া')?.district.id).toBe('Howrah');
+    expect(parseDistrict('খোর্ধা')?.district.id).toBe('Khordha');
   });
 
   it('marks a near miss as weak so it can be read back', () => {
