@@ -41,7 +41,7 @@ export function MicButton({
         className="mic"
         data-state={state}
         onClick={onTap}
-        disabled={state === 'thinking' || state === 'blocked'}
+        disabled={state === 'thinking'}
         aria-label={label}
         aria-describedby="mic-label"
       >

@@ -15,7 +15,16 @@ export interface TurnEvents {
 }
 
 /** Failures that mean "this provider cannot serve us", not "you said nothing". */
-const PROVIDER_FAILURES: VoiceErrorCode[] = ['unavailable', 'network', 'failed', 'unsupported'];
+const PROVIDER_FAILURES: VoiceErrorCode[] = [
+  'unavailable',
+  'network',
+  'failed',
+  'unsupported',
+  // The browser's own recogniser can be permission-blocked even where plain
+  // recording works, so the recorder-based provider gets a chance.
+  'not-allowed',
+  'service-not-allowed',
+];
 
 /** No listen call may run longer than this, whatever the provider does. */
 const LISTEN_WATCHDOG_MS = 22000;
@@ -97,11 +106,12 @@ export class TurnManager {
 
       // The browser cannot recognise this language: remember that and use the cloud.
       if (code === 'language-not-supported' && hasBrowserRecognition()) {
-        setAsrOverride(lang, 'cloud');
         const cloud = new CloudAsr();
         if (cloud.supports()) {
           try {
-            return await this.runProvider(lang, cloud, opts);
+            const res = await this.runProvider(lang, cloud, opts);
+            setAsrOverride(lang, 'cloud');
+            return res;
           } catch (cloudError) {
             this.report(cloudError);
             throw cloudError;
@@ -114,7 +124,11 @@ export class TurnManager {
         const alternate = this.alternateProvider(primary);
         if (alternate) {
           try {
-            return await this.runProvider(lang, alternate, opts);
+            const res = await this.runProvider(lang, alternate, opts);
+            if (primary.name === 'webspeech' && alternate.name === 'cloud') {
+              setAsrOverride(lang, 'cloud');
+            }
+            return res;
           } catch (alternateError) {
             this.report(alternateError);
             throw alternateError;

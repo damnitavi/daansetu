@@ -10,13 +10,14 @@ import { classifyRejection, extractFromSpeech } from './understand/extract';
 import { matchRejectionCode } from './rules/rejection';
 import type { RejectionCode } from './rules/rejection';
 import { isSecureForMic } from './voice/config';
+import { probeMicrophone } from './voice/mic';
 import { VoiceError } from './voice/asr';
 import { TurnManager } from './voice/turn';
 import type { TurnStage } from './voice/turn';
 import { createLevelMeter } from './voice/level';
 import { matchCommand } from './voice/commands';
 import type { CommandMatch } from './voice/commands';
-import { hasBrowserVoice } from './voice/tts';
+import { hasSpeechOutput } from './voice/tts';
 import { buildChecklist, checklistToText } from './utils/checklist';
 import { CSC_URL, openWhatsApp, printChecklist } from './utils/share';
 import { loadFamilies, loadLanguage, saveFamilies, saveLanguage } from './utils/storage';
@@ -123,8 +124,8 @@ export default function App() {
         if (kind === 'no-audio') setNoAudio(true);
         if (kind === 'mic-blocked') dispatch({ type: 'SET_MIC_BLOCKED', blocked: true });
         if (kind === 'voice-unavailable') {
-          setDeviceVoice(false);
-          setNoAudio(true);
+          // Speech input is unavailable; audio output may still work.
+          showNotice(t(stateRef.current.lang, 'ui_voice_broken'));
         }
       },
     });
@@ -135,41 +136,38 @@ export default function App() {
     };
   }, []);
 
-  /** Ask the browser once whether the microphone is allowed at all. */
+  /**
+   * Ask for the microphone for real. Chromium in an embedded app reports the
+   * permission as `denied` while getUserMedia still succeeds, so the
+   * Permissions API alone must never switch voice off.
+   */
   useEffect(() => {
     let alive = true;
-    const probe = async () => {
-      if (!isSecureForMic()) {
-        if (alive) setMicState('insecure');
-        return;
-      }
-      if (!navigator.mediaDevices?.getUserMedia) {
-        if (alive) setMicState('unsupported');
-        return;
-      }
-      try {
-        const status = await navigator.permissions.query({ name: 'microphone' as PermissionName });
-        if (!alive) return;
-        const next: MicState =
-          status.state === 'denied' ? 'denied' : status.state === 'granted' ? 'granted' : 'prompt';
-        setMicState(next);
-        if (next === 'denied') dispatch({ type: 'SET_MIC_BLOCKED', blocked: true });
-      } catch {
-        if (alive) setMicState('unknown');
-      }
-    };
-    void probe();
+    void probeMicrophone().then((result) => {
+      if (!alive) return;
+      const next: MicState =
+        result === 'granted'
+          ? 'granted'
+          : result === 'denied'
+            ? 'denied'
+            : result === 'insecure'
+              ? 'insecure'
+              : 'unsupported';
+      setMicState(next);
+      micStateRef.current = next;
+      dispatch({ type: 'SET_MIC_BLOCKED', blocked: next !== 'granted' });
+    });
     return () => {
       alive = false;
     };
   }, []);
 
-  /* Can this device speak the chosen language without the cloud? */
+  /* Can this device speak the chosen language at all (device voice or cloud)? */
   useEffect(() => {
     let alive = true;
     setDeviceVoice(null);
-    void hasBrowserVoice(lang).then((ok) => {
-      if (alive) setDeviceVoice(ok);
+    void hasSpeechOutput(lang).then((how) => {
+      if (alive) setDeviceVoice(how !== null);
     });
     return () => {
       alive = false;
@@ -198,32 +196,38 @@ export default function App() {
       return;
     }
 
-    // P1 noise check, once per session, before the first listen.
-    if (!noiseCheckedRef.current) {
-      noiseCheckedRef.current = true;
-      const meter = createLevelMeter();
-      const started = meter.start();
-      // Never let an unanswered permission prompt delay listening.
-      const ready = await Promise.race([
-        started,
-        new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 900)),
-      ]);
-      if (ready) {
-        await new Promise((resolve) => setTimeout(resolve, 450));
-        const peak = meter.peak();
-        meter.stop();
-        if (peak > 0.55) showNotice(t(stateRef.current.lang, 'ui_noise'));
-      } else {
-        void started.then((opened) => {
-          if (opened) meter.stop();
-        });
-      }
-    }
-
     listeningRef.current = true;
     setInterim('');
     interimRef.current = '';
     try {
+      // P1 noise check, once per session, before the first listen.
+      if (!noiseCheckedRef.current) {
+        noiseCheckedRef.current = true;
+        const meter = createLevelMeter();
+        const started = meter.start();
+        // Never let an unanswered permission prompt delay listening.
+        const ready = await Promise.race([
+          started,
+          new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 900)),
+        ]);
+        if (ready) {
+          await new Promise((resolve) => setTimeout(resolve, 450));
+          const peak = meter.peak();
+          meter.stop();
+          // Give the browser a moment to fully release the stream before we open
+          // the main listen stream — some mobile browsers serialise getUserMedia.
+          await new Promise((resolve) => setTimeout(resolve, 150));
+          if (peak > 0.55) showNotice(t(stateRef.current.lang, 'ui_noise'));
+        } else {
+          // The meter stream may not have opened yet; stop it whenever it does.
+          void started.then((opened) => {
+            if (opened) meter.stop();
+          });
+          // Wait a tick so the pending getUserMedia either resolves or we move on.
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+      }
+
       const result = await turn.listen(current.lang, { allowBargeIn: true });
       handleTranscriptRef.current(result.text, result.alternatives, result.confidence);
     } catch (error) {
@@ -511,21 +515,27 @@ export default function App() {
 
   /** Mic is blocked or unavailable: ask the browser again, then listen. */
   const retryMic = async () => {
-    let allowed = true;
-    try {
-      const status = await navigator.permissions.query({ name: 'microphone' as PermissionName });
-      allowed = status.state !== 'denied';
-      setMicState(status.state === 'denied' ? 'denied' : status.state === 'granted' ? 'granted' : 'prompt');
-    } catch {
-      allowed = true;
-    }
-    if (!allowed) {
-      showNotice(t(stateRef.current.lang, 'ui_mic_help'));
+    const result = await probeMicrophone();
+    const next: MicState =
+      result === 'granted'
+        ? 'granted'
+        : result === 'denied'
+          ? 'denied'
+          : result === 'insecure'
+            ? 'insecure'
+            : 'unsupported';
+    setMicState(next);
+    micStateRef.current = next;
+    if (next !== 'granted') {
+      showNotice(
+        t(stateRef.current.lang, next === 'denied' ? 'ui_mic_help' : 'ui_voice_unavailable'),
+      );
       return;
     }
     suppressListenRef.current = false;
-    if (micStateRef.current === 'denied') micStateRef.current = 'prompt';
+    // Clear both micBlocked and voiceDown so the listen loop can resume.
     dispatch({ type: 'SET_MIC_BLOCKED', blocked: false });
+    dispatch({ type: 'RETRY_LISTEN' });
     // Let the reducer state land before the provider opens the microphone.
     window.setTimeout(() => {
       void listenNow(true);
@@ -1026,13 +1036,13 @@ export default function App() {
       micState === 'unsupported' ||
       state.micBlocked;
 
-    if (blocked) {
+    if (blocked || state.voiceDown) {
       return (
         <div className="notice alert" role="status">
           <Icon name="lock" size={20} />
           <span style={{ display: 'grid', gap: '0.5rem' }}>
-            <span>{t(lang, 'ui_voice_unavailable')}</span>
-            <span>{t(lang, 'ui_mic_help')}</span>
+            <span>{t(lang, blocked ? 'ui_voice_unavailable' : 'ui_voice_broken')}</span>
+            {blocked ? <span>{t(lang, 'ui_mic_help')}</span> : null}
             <span style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button type="button" className="btn btn-sm" onClick={() => void retryMic()}>
                 <Icon name="refresh" size={16} />

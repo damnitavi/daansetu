@@ -163,6 +163,8 @@
   "ui_dont_know": "I don't know",
   "ui_speak_language": "Speak your language",
   "ui_language_not_heard": "I did not catch the language. Please tap it.",
+  "ui_heard_nothing": "I did not hear anything just now. Tap your language, or tap the mic and speak.",
+  "ui_voice_off_here": "Voice input is not available in this window. Every step also works by tapping.",
   "ui_voice_unavailable": "The microphone is blocked in this browser, so voice cannot work here. Everything on this page works by tapping.",
   "ui_voice_no_audio": "There is no {language} voice on this device, so I cannot read aloud. The words are on the screen.",
   "ui_voice_commands": "You can also say: repeat, read aloud, print, share, change language, start again, my application was rejected.",

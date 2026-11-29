@@ -1,5 +1,12 @@
+import { execFile } from 'node:child_process';
+import { unlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
 import { z } from 'zod';
 import { DISTRICTS } from '../../src/understand/districts';
+
+const execFileAsync = promisify(execFile);
 
 /**
  * All server logic lives here as plain functions so the browser never sees a
@@ -261,14 +268,182 @@ const LOCALE: Record<string, string> = { hi: 'hi-IN', or: 'or-IN', en: 'en-IN' }
 const SHORT_LANG: Record<string, string> = { hi: 'hi', or: 'or', en: 'en' };
 
 function speechConfig(env: Env): { provider: string; key: string } {
-  const provider = (env.SPEECH_PROVIDER ?? 'none').toLowerCase();
+  // With no key, fall back to the keyless preview voice so audio still works.
+  const provider = (env.SPEECH_PROVIDER ?? '').toLowerCase() || (env.SPEECH_API_KEY ? 'sarvam' : 'public');
   const key = env.SPEECH_API_KEY ?? '';
   return { provider, key };
+}
+
+/**
+ * Keyless preview voice (Google Translate's public endpoint) so Hindi and
+ * English are spoken on a machine with no speech key. Odia is not offered
+ * there; it needs Sarvam, OpenAI or Google Cloud Speech. A configured key
+ * always wins over this.
+ */
+async function publicTts(text: string, lang: string): Promise<string | null> {
+  if (lang === 'or') return null;
+  try {
+    const response = await fetch(
+      `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${lang}&q=${encodeURIComponent(text)}`,
+      { headers: { 'user-agent': 'Mozilla/5.0', referer: 'https://translate.google.com/' } },
+    );
+    if (!response.ok) return null;
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (bytes.length < 500) return null;
+    return bytes.toString('base64');
+  } catch {
+    return null;
+  }
 }
 
 function audioBlob(base64: string, mimeType: string): Blob {
   const bytes = Buffer.from(base64, 'base64');
   return new Blob([bytes], { type: mimeType });
+}
+
+const DOMAIN_PHRASES = [
+  'yes', 'no', 'yeah', 'nope', 'sure', 'okay', 'ok', 'correct', 'right', 'wrong',
+  'yes i do', 'no i do not', 'i do not have', 'i have', 'haan', 'nahi', 'ji', 'haan ji', 'nahi hai',
+  'i do not know', 'dont know', 'not sure', 'repeat', 'stop', 'continue', 'next', 'back', 'go back',
+  'start again', 'restart', 'read aloud', 'print', 'share', 'whatsapp',
+  'my husband passed away', 'husband passed away', 'husband died', 'widow', 'death in family',
+  'my daughter is studying', 'daughter is studying', 'girl in school', 'she is studying', 'daughter in school',
+  'someone has a disability', 'disability', 'illness', 'sick', 'medical', 'hospital',
+  'something else', 'something else happened', 'my application was rejected', 'rejected',
+  'i have a bank account', 'i do not have a bank account', 'bank account', 'no bank account',
+  'disability certificate', 'aadhaar', 'ration card', 'death certificate', 'income certificate',
+  'english', 'hindi', 'odia', 'change language',
+  ...DISTRICTS.map((d) => d.en),
+  ...Array.from({ length: 12 }, (_, i) => `class ${i + 1}`),
+  ...Array.from({ length: 110 }, (_, i) => String(i + 1)),
+];
+
+/**
+ * Local Python SpeechRecognition fallback when no cloud SPEECH_API_KEY is
+ * configured. Supports en-IN, hi-IN, and or-IN with alternatives, and deletes
+ * the temporary WAV file immediately.
+ */
+async function pythonSpeechRecognition(
+  audioBase64: string,
+  lang: string,
+): Promise<{ text: string; confidence: number | null; alternatives: string[] } | null> {
+  const wavPath = join(tmpdir(), `daansetu-py-${Date.now()}-${Math.random().toString(36).slice(2)}.wav`);
+  const locale = LOCALE[lang] ?? 'en-IN';
+  const pyScript = [
+    'import sys, json, speech_recognition as sr',
+    'r = sr.Recognizer()',
+    'with sr.AudioFile(sys.argv[1]) as src:',
+    '    audio = r.record(src)',
+    'try:',
+    '    res = r.recognize_google(audio, language=sys.argv[2], show_all=True)',
+    '    if isinstance(res, dict) and res.get("alternative"):',
+    '        alts = [a.get("transcript", "").strip() for a in res["alternative"] if a.get("transcript", "").strip()]',
+    '        conf = res["alternative"][0].get("confidence")',
+    '        print(json.dumps({"text": alts[0] if alts else "", "confidence": conf, "alternatives": alts}, ensure_ascii=False))',
+    '    else:',
+    '        print(json.dumps({"text": "", "confidence": None, "alternatives": []}))',
+    'except sr.UnknownValueError:',
+    '    print(json.dumps({"text": "", "confidence": None, "alternatives": []}))',
+  ].join('\n');
+
+  try {
+    await writeFile(wavPath, Buffer.from(audioBase64, 'base64'));
+    const { stdout } = await execFileAsync(
+      'python',
+      ['-c', pyScript, wavPath, locale],
+      { timeout: 10_000, windowsHide: true },
+    );
+    const trimmed = stdout.trim();
+    if (!trimmed) return null;
+    const parsed = JSON.parse(trimmed) as {
+      text?: string;
+      confidence?: number | null;
+      alternatives?: string[];
+    };
+    const text = (parsed.text ?? '').trim();
+    const alternatives = Array.isArray(parsed.alternatives)
+      ? parsed.alternatives.map((a) => String(a).trim()).filter(Boolean)
+      : text
+        ? [text]
+        : [];
+    return {
+      text,
+      confidence: typeof parsed.confidence === 'number' ? parsed.confidence : null,
+      alternatives,
+    };
+  } catch {
+    return null;
+  } finally {
+    await unlink(wavPath).catch(() => undefined);
+  }
+}
+
+/**
+ * Local Windows Speech Recognition fallback when no cloud SPEECH_API_KEY is
+ * configured and Python SpeechRecognition is unavailable (e.g. offline).
+ */
+async function windowsLocalAsr(
+  audioBase64: string,
+): Promise<{ text: string; confidence: number | null; alternatives: string[] } | null> {
+  if (process.platform !== 'win32') return null;
+  const wavPath = join(tmpdir(), `daansetu-asr-${Date.now()}-${Math.random().toString(36).slice(2)}.wav`);
+  try {
+    await writeFile(wavPath, Buffer.from(audioBase64, 'base64'));
+    const choicesLiteral = DOMAIN_PHRASES.map((p) => `'${p.replace(/'/g, "''")}'`).join(',');
+    const script = [
+      'Add-Type -AssemblyName System.Speech',
+      "$rec = New-Object System.Speech.Recognition.SpeechRecognitionEngine([System.Globalization.CultureInfo]::GetCultureInfo('en-US'))",
+      `$choices = New-Object System.Speech.Recognition.Choices([string[]]@(${choicesLiteral}))`,
+      '$gb = New-Object System.Speech.Recognition.GrammarBuilder($choices)',
+      '$dom = New-Object System.Speech.Recognition.Grammar($gb)',
+      '$rec.LoadGrammar($dom)',
+      `$rec.SetInputToWaveFile('${wavPath.replace(/'/g, "''")}')`,
+      '$res = $rec.Recognize()',
+      'if (-not $res -or $res.Confidence -lt 0.35) {',
+      '  $rec.UnloadAllGrammars()',
+      '  $rec.LoadGrammar((New-Object System.Speech.Recognition.DictationGrammar))',
+      `  $rec.SetInputToWaveFile('${wavPath.replace(/'/g, "''")}')`,
+      '  $dictRes = $rec.Recognize()',
+      '  if ($dictRes -and (-not $res -or $dictRes.Confidence -gt $res.Confidence)) { $res = $dictRes }',
+      '}',
+      '$rec.Dispose()',
+      'if ($res) {',
+      '  $alts = @($res.Alternates | ForEach-Object { $_.Text } | Select-Object -Unique)',
+      '  @{ text = $res.Text; confidence = [double]$res.Confidence; alternatives = $alts } | ConvertTo-Json -Compress',
+      '} else {',
+      "  '{\"text\":\"\",\"confidence\":null,\"alternatives\":[]}'",
+      '}',
+    ].join('; ');
+    const { stdout } = await execFileAsync(
+      'powershell.exe',
+      ['-NoProfile', '-NonInteractive', '-Command', script],
+      { timeout: 10_000, windowsHide: true },
+    );
+    const trimmed = stdout.trim();
+    if (!trimmed) return { text: '', confidence: null, alternatives: [] };
+    const parsed = JSON.parse(trimmed) as {
+      text?: string;
+      confidence?: number | null;
+      alternatives?: string[] | string;
+    };
+    const text = (parsed.text ?? '').trim();
+    const alts = Array.isArray(parsed.alternatives)
+      ? parsed.alternatives.map((a) => String(a).trim()).filter(Boolean)
+      : typeof parsed.alternatives === 'string' && parsed.alternatives.trim()
+        ? [parsed.alternatives.trim()]
+        : text
+          ? [text]
+          : [];
+    return {
+      text,
+      confidence: typeof parsed.confidence === 'number' ? parsed.confidence : null,
+      alternatives: alts,
+    };
+  } catch {
+    return null;
+  } finally {
+    await unlink(wavPath).catch(() => undefined);
+  }
 }
 
 const AsrInput = z.object({
@@ -284,12 +459,20 @@ export async function handleAsr(body: unknown, env: Env): Promise<CoreResponse> 
   if (decodedSize(audioBase64) > MAX_BODY_BYTES) return error(413, 'too_large');
 
   const { provider, key } = speechConfig(env);
-  if (!key || provider === 'none') return error(503, 'speech_not_configured');
+  if (!key || provider === 'none') {
+    if (mimeType.includes('wav')) {
+      const py = await pythonSpeechRecognition(audioBase64, lang);
+      if (py) return ok({ ...py, lang });
+      const local = await windowsLocalAsr(audioBase64);
+      if (local) return ok({ ...local, lang });
+    }
+    return error(503, 'speech_not_configured');
+  }
 
   try {
     if (provider === 'sarvam') {
       const form = new FormData();
-      const extension = mimeType.includes('mp4') ? 'mp4' : 'webm';
+      const extension = mimeType.includes('wav') ? 'wav' : mimeType.includes('mp4') ? 'mp4' : 'webm';
       form.append('file', audioBlob(audioBase64, mimeType), `audio.${extension}`);
       form.append('model', 'saarika:v2');
       form.append('language_code', LOCALE[lang] ?? 'hi-IN');
@@ -306,7 +489,7 @@ export async function handleAsr(body: unknown, env: Env): Promise<CoreResponse> 
     if (provider === 'openai') {
       const base = (env.SPEECH_BASE_URL ?? env.LLM_BASE_URL ?? 'https://api.openai.com/v1').replace(/\/$/, '');
       const form = new FormData();
-      const extension = mimeType.includes('mp4') ? 'mp4' : 'webm';
+      const extension = mimeType.includes('wav') ? 'wav' : mimeType.includes('mp4') ? 'mp4' : 'webm';
       form.append('file', audioBlob(audioBase64, mimeType), `audio.${extension}`);
       form.append('model', 'whisper-1');
       form.append('language', SHORT_LANG[lang] ?? 'hi');
@@ -321,6 +504,7 @@ export async function handleAsr(body: unknown, env: Env): Promise<CoreResponse> 
     }
 
     if (provider === 'google') {
+      const isWav = mimeType.includes('wav');
       const response = await fetch(
         `https://speech.googleapis.com/v1/speech:recognize?key=${encodeURIComponent(key)}`,
         {
@@ -328,8 +512,8 @@ export async function handleAsr(body: unknown, env: Env): Promise<CoreResponse> 
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
             config: {
-              encoding: 'WEBM_OPUS',
-              sampleRateHertz: 48000,
+              encoding: isWav ? 'LINEAR16' : 'WEBM_OPUS',
+              sampleRateHertz: isWav ? 16000 : 48000,
               languageCode: LOCALE[lang] ?? 'hi-IN',
               enableAutomaticPunctuation: false,
               model: 'latest_long',
@@ -369,6 +553,12 @@ export async function handleTts(body: unknown, env: Env): Promise<CoreResponse> 
   if (!parsed.success) return error(400, 'bad_request');
   const { text, lang } = parsed.data;
   const { provider, key } = speechConfig(env);
+
+  if (provider === 'public') {
+    const audio = await publicTts(text, lang);
+    if (!audio) return error(503, 'speech_not_configured');
+    return ok({ audioBase64: audio, mimeType: 'audio/mpeg' });
+  }
   if (!key || provider === 'none') return error(503, 'speech_not_configured');
 
   try {

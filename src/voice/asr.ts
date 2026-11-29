@@ -88,6 +88,9 @@ interface RecognitionLike {
   onerror: ((event: RecognitionErrorLike) => void) | null;
   onend: (() => void) | null;
   onstart: (() => void) | null;
+  onaudiostart?: (() => void) | null;
+  onsoundstart?: (() => void) | null;
+  onspeechstart?: (() => void) | null;
 }
 
 type RecognitionCtor = new () => RecognitionLike;
@@ -148,6 +151,8 @@ export class WebSpeechAsr implements AsrProvider {
       let confidence: number | null = null;
       let lastInterim = '';
       let timer: number | undefined;
+      let startTimer: number | undefined;
+      let sawStart = false;
 
       const recognition = new Ctor();
       this.recognition = recognition;
@@ -161,6 +166,7 @@ export class WebSpeechAsr implements AsrProvider {
         if (this.settled) return;
         this.settled = true;
         if (timer) window.clearTimeout(timer);
+        if (startTimer) window.clearTimeout(startTimer);
         try {
           recognition.abort();
         } catch {
@@ -173,7 +179,21 @@ export class WebSpeechAsr implements AsrProvider {
         else reject(new VoiceError('no-speech'));
       };
 
+      recognition.onstart = () => {
+        sawStart = true;
+      };
+      recognition.onaudiostart = () => {
+        sawStart = true;
+      };
+      recognition.onsoundstart = () => {
+        sawStart = true;
+      };
+      recognition.onspeechstart = () => {
+        sawStart = true;
+      };
+
       recognition.onresult = (event) => {
+        sawStart = true;
         const collected: string[] = [];
         let finalConfidence: number | null = null;
         for (let i = event.resultIndex; i < event.results.length; i += 1) {
@@ -202,6 +222,7 @@ export class WebSpeechAsr implements AsrProvider {
       };
 
       recognition.onerror = (event) => {
+        sawStart = true;
         const code = mapRecognitionError(event.error);
         // A no-speech error with a usable interim transcript is still an answer.
         if (code === 'no-speech' && (finalText || lastInterim)) {
@@ -238,6 +259,13 @@ export class WebSpeechAsr implements AsrProvider {
         finish(null, new VoiceError('failed', 'could not start recognition'));
         return;
       }
+
+      // Electron and some Chromium builds expose SpeechRecognition but never
+      // start the engine: no event, no error, so the turn would sit still.
+      startTimer = window.setTimeout(() => {
+        if (sawStart) return;
+        finish(null, new VoiceError('unavailable', 'recogniser never started'));
+      }, 5000);
 
       // Maximum utterance length, with one extra second for the engine to settle.
       timer = window.setTimeout(() => {
@@ -283,10 +311,78 @@ export class WebSpeechAsr implements AsrProvider {
 /* Cloud ASR with in-browser voice activity detection                         */
 /* -------------------------------------------------------------------------- */
 
-function pickMimeType(): string {
-  if (typeof MediaRecorder === 'undefined') return '';
-  const options = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
-  return options.find((type) => MediaRecorder.isTypeSupported(type)) ?? '';
+function downsampleTo16k(chunks: Float32Array[], inputRate: number): Int16Array {
+  let total = 0;
+  for (const c of chunks) total += c.length;
+  const merged = new Float32Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    merged.set(c, offset);
+    offset += c.length;
+  }
+
+  const targetRate = 16000;
+  let resampled: Float32Array;
+  if (inputRate === targetRate) {
+    resampled = merged;
+  } else {
+    const ratio = inputRate / targetRate;
+    const outLength = Math.max(1, Math.floor(merged.length / ratio));
+    resampled = new Float32Array(outLength);
+    // Box-average over each input window to prevent high-frequency aliasing.
+    for (let i = 0; i < outLength; i += 1) {
+      const start = Math.floor(i * ratio);
+      const end = Math.min(merged.length, Math.floor((i + 1) * ratio));
+      let sum = 0;
+      let count = 0;
+      for (let j = start; j < end; j += 1) {
+        sum += merged[j];
+        count += 1;
+      }
+      resampled[i] = count > 0 ? sum / count : merged[start] ?? 0;
+    }
+  }
+
+  // Gentle auto-gain for quiet laptop mics so speech isn't lost in quantization.
+  let peak = 0;
+  for (let i = 0; i < resampled.length; i += 1) {
+    const abs = Math.abs(resampled[i]);
+    if (abs > peak) peak = abs;
+  }
+  const gain = peak > 0.015 && peak < 0.6 ? Math.min(8, 0.7 / peak) : 1;
+
+  const out = new Int16Array(resampled.length);
+  for (let i = 0; i < resampled.length; i += 1) {
+    const s = Math.max(-1, Math.min(1, resampled[i] * gain));
+    out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+  }
+  return out;
+}
+
+function encodeWav16k(chunks: Float32Array[], inputRate: number): Blob {
+  const pcm = downsampleTo16k(chunks, inputRate);
+  const buffer = new ArrayBuffer(44 + pcm.length * 2);
+  const view = new DataView(buffer);
+  const writeStr = (off: number, str: string) => {
+    for (let i = 0; i < str.length; i += 1) view.setUint8(off + i, str.charCodeAt(i));
+  };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + pcm.length * 2, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, 16000, true);
+  view.setUint32(28, 16000 * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i += 1) {
+    view.setInt16(44 + i * 2, pcm[i], true);
+  }
+  return new Blob([buffer], { type: 'audio/wav' });
 }
 
 export async function blobToBase64(blob: Blob): Promise<string> {
@@ -302,15 +398,20 @@ export async function blobToBase64(blob: Blob): Promise<string> {
 export class CloudAsr implements AsrProvider {
   name = 'cloud' as const;
   private stream: MediaStream | null = null;
-  private recorder: MediaRecorder | null = null;
+  private stopRecording: (() => void) | null = null;
   private cancelled = false;
   private rejectCurrent: ((error: Error) => void) | null = null;
 
   supports(): boolean {
+    const AudioCtx =
+      typeof window !== 'undefined'
+        ? window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+        : undefined;
     return (
+      !cloudAsrDisabled &&
       typeof navigator !== 'undefined' &&
       Boolean(navigator.mediaDevices?.getUserMedia) &&
-      typeof MediaRecorder !== 'undefined'
+      (Boolean(AudioCtx) || typeof MediaRecorder !== 'undefined')
     );
   }
 
@@ -333,65 +434,84 @@ export class CloudAsr implements AsrProvider {
       ]);
       this.stream = stream;
 
-      const mimeType = pickMimeType();
-      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-      this.recorder = recorder;
-      const chunks: Blob[] = [];
-      recorder.ondataavailable = (event) => {
-        if (event.data.size > 0) chunks.push(event.data);
-      };
-
       const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       audioContext = new AudioCtx();
+      if (audioContext.state === 'suspended') {
+        await audioContext.resume().catch(() => undefined);
+      }
       const source = audioContext.createMediaStreamSource(stream);
       const analyser = audioContext.createAnalyser();
       analyser.fftSize = 1024;
       source.connect(analyser);
-      const samples = new Float32Array(analyser.fftSize) as Float32Array<ArrayBuffer>;
 
+      const pcmChunks: Float32Array[] = [];
+      const processor = audioContext.createScriptProcessor(4096, 1, 1);
+      const mute = audioContext.createGain();
+      mute.gain.value = 0;
+      source.connect(processor);
+      processor.connect(mute);
+      mute.connect(audioContext.destination);
+
+      let resolveStopped: (() => void) | null = null;
       const stopped = new Promise<void>((resolve) => {
-        recorder.onstop = () => resolve();
+        resolveStopped = resolve;
       });
+      let finished = false;
+      const finishRecording = () => {
+        if (finished) return;
+        finished = true;
+        processor.onaudioprocess = null;
+        try {
+          processor.disconnect();
+          mute.disconnect();
+          source.disconnect();
+        } catch {
+          /* ignore */
+        }
+        resolveStopped?.();
+      };
+      this.stopRecording = finishRecording;
 
-      await new Promise<void>((resolve) => {
-        recorder.onstart = () => resolve();
-        recorder.start(250);
-      });
+      processor.onaudioprocess = (event) => {
+        if (finished || this.cancelled) return;
+        const input = event.inputBuffer.getChannelData(0);
+        pcmChunks.push(new Float32Array(input));
+      };
 
+      const samples = new Float32Array(analyser.fftSize) as Float32Array<ArrayBuffer>;
       const startedAt = performance.now();
+      let sawSpeech = false;
       let quietSince = 0;
       const SILENCE_THRESHOLD = 0.012;
-      const SILENCE_MS = 1500;
-      const MAX_MS = 15000;
-      const MIN_MS = 500;
+      const SILENCE_MS = 1200;
+      const NO_SPEECH_MS = 6500;
+      const MAX_MS = opts.timeoutMs ?? 15000;
 
       const tick = () => {
-        if (this.cancelled) return;
+        if (this.cancelled || finished) return;
         analyser.getFloatTimeDomainData(samples);
         let sum = 0;
         for (let i = 0; i < samples.length; i += 1) sum += samples[i] * samples[i];
         const rms = Math.sqrt(sum / samples.length);
         const now = performance.now();
         const elapsed = now - startedAt;
-        if (rms < SILENCE_THRESHOLD) {
+
+        if (rms >= SILENCE_THRESHOLD) {
+          sawSpeech = true;
+          quietSince = 0;
+        } else {
           if (!quietSince) quietSince = now;
-          if (elapsed > MIN_MS && now - quietSince > SILENCE_MS) {
-            try {
-              recorder.stop();
-            } catch {
-              /* ignore */
-            }
+          if (sawSpeech && now - quietSince > SILENCE_MS) {
+            finishRecording();
             return;
           }
-        } else {
-          quietSince = 0;
+          if (!sawSpeech && elapsed > NO_SPEECH_MS) {
+            finishRecording();
+            return;
+          }
         }
         if (elapsed > MAX_MS) {
-          try {
-            recorder.stop();
-          } catch {
-            /* ignore */
-          }
+          finishRecording();
           return;
         }
         raf = requestAnimationFrame(tick);
@@ -399,13 +519,15 @@ export class CloudAsr implements AsrProvider {
       raf = requestAnimationFrame(tick);
 
       await stopped;
+      const sampleRate = audioContext.sampleRate;
       this.stopTracks();
       if (this.cancelled) throw new VoiceError('aborted');
+      if (!sawSpeech || pcmChunks.length === 0) throw new VoiceError('no-speech');
 
-      const blob = new Blob(chunks, { type: mimeType || 'audio/webm' });
-      if (blob.size < 800) throw new VoiceError('no-speech');
+      const blob = encodeWav16k(pcmChunks, sampleRate);
+      if (blob.size < 1600) throw new VoiceError('no-speech');
 
-      return await this.transcribe(blob, mimeType || 'audio/webm', lang, opts);
+      return await this.transcribe(blob, 'audio/wav', lang, opts);
     } catch (error) {
       this.stopTracks();
       if (error instanceof VoiceError) throw error;
@@ -487,13 +609,13 @@ export class CloudAsr implements AsrProvider {
   private stopTracks(): void {
     this.stream?.getTracks().forEach((track) => track.stop());
     this.stream = null;
-    this.recorder = null;
+    this.stopRecording = null;
   }
 
   cancel(): void {
     this.cancelled = true;
     try {
-      this.recorder?.stop();
+      this.stopRecording?.();
     } catch {
       /* ignore */
     }

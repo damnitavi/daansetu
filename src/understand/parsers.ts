@@ -60,20 +60,34 @@ export function parseYesNo(text: string): YesNo {
   const norm = normalize(text);
   if (!norm) return null;
 
-  const hit = (words: string[]): boolean =>
+  const hit = (haystack: string, words: string[]): boolean =>
     words.some((word) => {
       const needle = normalize(word);
       if (!needle) return false;
       return (
-        norm === needle ||
-        norm.includes(` ${needle} `) ||
-        norm.startsWith(`${needle} `) ||
-        norm.endsWith(` ${needle}`)
+        haystack === needle ||
+        haystack.includes(` ${needle} `) ||
+        haystack.startsWith(`${needle} `) ||
+        haystack.endsWith(` ${needle}`)
       );
     });
 
-  const yes = hit(YES_WORDS);
-  const no = hit(NO_WORDS);
+  const no = hit(norm, NO_WORDS);
+  // Mask negated copulas/auxiliaries ("nahi hai", "don't have", "नहीं है") before
+  // checking YES_WORDS so "mere paas bank account nahi hai" parses as 'no'
+  // rather than colliding on bare "hai"/"have", while "haan nahi" still stays null.
+  const yesHaystack = no
+    ? norm
+        .replace(
+          /\b(?:nahi hai|nahin hai|nahi|nahin|na|nai|don t have|dont have|do not have|have not|haven t|havent|don t|dont|do not|did not|didn t|didnt|not)\b/g,
+          ' ',
+        )
+        .replace(/(?:नहीं है|नही है|नहीं|नही|ନାହିଁ|ନା)/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+    : norm;
+  const yes = yesHaystack ? hit(yesHaystack, YES_WORDS) : false;
+
   // "haan nahi" is contradictory: ask again rather than guess.
   if (yes && no) return null;
   if (yes) return 'yes';

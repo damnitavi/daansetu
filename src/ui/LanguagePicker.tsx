@@ -22,11 +22,24 @@ export function LanguagePicker({
 }) {
   const [listening, setListening] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [warn, setWarn] = useState(false);
+  /** No speech engine can run in this window: say so quietly, once. */
+  const [voiceOff, setVoiceOff] = useState(false);
   const turnRef = useRef<TurnManager | null>(null);
   const busyRef = useRef(false);
+  const clearTimer = useRef<number | null>(null);
+
+  /** A calm hint that fades by itself; only a blocked mic is a warning. */
+  const say = (text: string, isWarning = false) => {
+    setMessage(text);
+    setWarn(isWarning);
+    if (clearTimer.current) window.clearTimeout(clearTimer.current);
+    clearTimer.current = window.setTimeout(() => setMessage(null), 9000);
+  };
 
   useEffect(() => {
     return () => {
+      if (clearTimer.current) window.clearTimeout(clearTimer.current);
       turnRef.current?.dispose();
       turnRef.current = null;
     };
@@ -48,24 +61,48 @@ export function LanguagePicker({
       return null;
     };
 
+    /* Did the person actually say something? Silence is not an error. */
+    let heard = false;
+    const markHeard = () => {
+      heard = true;
+    };
+
     try {
-      let found = findLanguage(await turn.listen('hi'));
-      if (!found) {
-        // Odia names are heard better by the Odia recogniser.
-        found = findLanguage(await turn.listen('or'));
+      const first = await turn.listen('hi', { onInterim: markHeard });
+      let found = findLanguage(first);
+      if (!found && heard) {
+        // Odia names are heard better by the Odia recogniser. Skip this when
+        // nothing was said, so nobody waits through a second empty listen.
+        found = findLanguage(await turn.listen('or', { onInterim: markHeard }));
       }
       if (found) {
         onPick(found);
         return;
       }
-      setMessage(t(lang, 'ui_language_not_heard'));
+      if (!heard) {
+        say(t(lang, 'ui_heard_nothing'));
+        return;
+      }
+      say(t(lang, 'ui_language_not_heard'));
     } catch (error) {
       const code = error instanceof VoiceError ? error.code : 'failed';
-      setMessage(
-        code === 'not-allowed' || code === 'audio-capture'
-          ? t(lang, 'mic_blocked')
-          : t(lang, 'ui_language_not_heard'),
-      );
+      if (code === 'audio-capture') {
+        say(t(lang, 'mic_blocked'), true);
+      } else if (
+        code === 'unavailable' ||
+        code === 'unsupported' ||
+        code === 'network' ||
+        code === 'not-allowed' ||
+        code === 'service-not-allowed'
+      ) {
+        // Not the person's mistake, and not worth an error on every tap.
+        setVoiceOff(true);
+        setMessage(null);
+      } else if (!heard) {
+        say(t(lang, 'ui_heard_nothing'));
+      } else {
+        say(t(lang, 'ui_language_not_heard'));
+      }
     } finally {
       busyRef.current = false;
       setListening(false);
@@ -116,20 +153,27 @@ export function LanguagePicker({
         })}
       </ul>
 
-      <button
-        type="button"
-        className="btn btn-block"
-        onClick={() => void pickFromSpeech()}
-        disabled={listening}
-        lang={lang}
-      >
-        <Icon name="mic" size={22} />
-        {listening ? t(lang, 'ui_listening') : t(lang, 'ui_speak_language')}
-      </button>
+      {voiceOff ? (
+        <p className="tap-hint" lang={lang}>
+          <Icon name="mic" size={18} />
+          {t(lang, 'ui_voice_off_here')}
+        </p>
+      ) : (
+        <button
+          type="button"
+          className="btn btn-block"
+          onClick={() => void pickFromSpeech()}
+          disabled={listening}
+          lang={lang}
+        >
+          <Icon name="mic" size={22} />
+          {listening ? t(lang, 'ui_listening') : t(lang, 'ui_speak_language')}
+        </button>
+      )}
 
       {message ? (
-        <div className="notice alert" role="status" style={{ marginTop: '0.6rem' }}>
-          <Icon name="alert" size={20} />
+        <div className={warn ? 'notice alert' : 'notice'} role="status" style={{ marginTop: '0.6rem' }}>
+          <Icon name={warn ? 'alert' : 'mic'} size={20} />
           <span>{message}</span>
         </div>
       ) : null}

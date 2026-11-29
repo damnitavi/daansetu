@@ -18,6 +18,7 @@ export function createLevelMeter(): LevelMeter {
   let samples: Float32Array<ArrayBuffer> | null = null;
   let current = 0;
   let maxSeen = 0;
+  let raf = 0;
 
   return {
     async start(): Promise<boolean> {
@@ -27,6 +28,9 @@ export function createLevelMeter(): LevelMeter {
           window.AudioContext ??
           (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         context = new AudioCtx();
+        if (context.state === 'suspended') {
+          await context.resume().catch(() => undefined);
+        }
         const source = context.createMediaStreamSource(stream);
         analyser = context.createAnalyser();
         analyser.fftSize = 512;
@@ -42,15 +46,17 @@ export function createLevelMeter(): LevelMeter {
           for (let i = 0; i < samples.length; i += 1) sum += samples[i] * samples[i];
           current = Math.min(1, Math.sqrt(sum / samples.length) * 6);
           if (current > maxSeen) maxSeen = current;
-          requestAnimationFrame(tick);
+          raf = requestAnimationFrame(tick);
         };
-        requestAnimationFrame(tick);
+        raf = requestAnimationFrame(tick);
         return true;
       } catch {
         return false;
       }
     },
     stop(): void {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
       stream?.getTracks().forEach((track) => track.stop());
       stream = null;
       if (context) void context.close().catch(() => undefined);

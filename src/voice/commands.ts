@@ -35,44 +35,50 @@ export interface CommandMatch {
 
 const ACTION_WORDS: Record<VoiceAction, string[]> = {
   repeat: [
-    'repeat', 'repeat please', 'say that again', 'again please', 'again',
-    'phir se bolo', 'phir bolo', 'dobara', 'दोहराओ', 'दोबारा', 'फिर से बोलो', 'फिर बोलो',
-    'ପୁଣି କୁହ', 'ପୁଣି ଶୁଣାଅ', 'ଦୋହରାଅ',
+    'repeat', 'repeat please', 'say that again', 'say again', 'pardon', 'once more', 'again please', 'again',
+    'phir se bolo', 'phir bolo', 'phir se kaho', 'ek baar aur', 'dobara', 'kya bola', 'kya kaha',
+    'दोहराओ', 'दोबारा', 'फिर से बोलो', 'फिर बोलो', 'एक बार और', 'फिर से कहो',
+    'ପୁଣି କୁହ', 'ପୁଣି ଶୁଣାଅ', 'ଦୋହରାଅ', 'ଆଉ ଥରେ କୁହ',
   ],
   stop: [
-    'stop', 'stop talking', 'be quiet', 'ruko', 'band karo', 'रुको', 'बंद करो', 'चुप रहो',
+    'stop', 'stop talking', 'be quiet', 'quiet', 'shut up', 'cancel', 'ruko', 'band karo', 'bandh karo', 'bas', 'rehne do',
+    'रुको', 'बंद करो', 'चुप रहो', 'रहने दो',
     'ଅଟକ', 'ବନ୍ଦ କର', 'ଚୁପ ରୁହ',
   ],
   share: [
-    'share', 'share it', 'send on whatsapp', 'whatsapp', 'send it',
-    'bhejo', 'share karo', 'साझा करो', 'व्हाट्सऐप पर भेजो', 'भेजो',
+    'share', 'share it', 'send on whatsapp', 'whatsapp', 'send it', 'forward',
+    'bhejo', 'share karo', 'whatsapp par bhejo', 'साझा करो', 'व्हाट्सऐप पर भेजो', 'भेजो',
     'ବାଣ୍ଟ', 'ହ୍ୱାଟସଆପରେ ପଠାଅ', 'ପଠାଅ',
   ],
   print: [
-    'print', 'print it', 'save as pdf', 'pdf', 'chhapo', 'print karo',
+    'print', 'print it', 'save as pdf', 'save pdf', 'pdf', 'chhapo', 'print karo',
     'प्रिंट', 'प्रिंट करो', 'छापो', 'पीडीएफ',
     'ପ୍ରିଣ୍ଟ', 'ପ୍ରିଣ୍ଟ କର', 'ଛାପ', 'ପିଡିଏଫ',
   ],
   read: [
-    'read aloud', 'read it out', 'read it', 'read', 'sunao', 'padhkar sunao', 'bol kar sunao',
-    'पढ़कर सुनाओ', 'पढ़ो', 'सुनाओ', 'ପଢ଼ି ଶୁଣାଅ', 'ଶୁଣାଅ',
+    'read aloud', 'read it out', 'read it', 'read out', 'read', 'sunao', 'padhkar sunao', 'bol kar sunao', 'padho',
+    'पढ़कर सुनाओ', 'पढ़ो', 'सुनाओ', 'पढ़ के सुनाओ',
+    'ପଢ଼ି ଶୁଣାଅ', 'ଶୁଣାଅ',
   ],
   restart: [
-    'start again', 'restart', 'start over', 'reset', 'new family',
-    'shuru se', 'phir se shuru', 'naye sire se', 'फिर से शुरू', 'नए सिरे से', 'दोबारा शुरू',
+    'start again', 'restart', 'start over', 'start fresh', 'reset', 'new family',
+    'shuru se', 'phir se shuru', 'naye sire se', 'dobara shuru', 'फिर से शुरू', 'नए सिरे से', 'दोबारा शुरू', 'शुरू से',
     'ପୁଣି ଆରମ୍ଭ', 'ନୂଆରୁ ଆରମ୍ଭ', 'ପୁଣି ଶୁରୁ',
   ],
   rejection: [
-    'my application was rejected', 'application rejected', 'rejected', 'rejection', 'rejection help',
-    'rad ho gaya', 'radd ho gaya', 'application rad', 'मेरा आवेदन रद्द हुआ', 'आवेदन रद्द', 'रद्द', 'अस्वीकार',
+    'my application was rejected', 'application rejected', 'form rejected', 'rejected', 'rejection', 'rejection help',
+    'rad ho gaya', 'radd ho gaya', 'application rad', 'cancel ho gaya', 'form radd', 'naam kat gaya',
+    'मेरा आवेदन रद्द हुआ', 'आवेदन रद्द', 'रद्द', 'अस्वीकार', 'नाम कट गया',
     'ମୋ ଆବେଦନ ରଦ୍ଦ ହେଲା', 'ଆବେଦନ ରଦ୍ଦ', 'ରଦ୍ଦ', 'ନାମଞ୍ଜୁର',
   ],
   back: [
-    'go back', 'back', 'return', 'peeche', 'wapas', 'पीछे', 'वापस', 'लौटो',
+    'go back', 'back', 'return', 'previous', 'peeche', 'peeche jao', 'wapas', 'wapas jao', 'pichla',
+    'पीछे', 'वापस', 'लौटो', 'पीछे जाओ',
     'ପଛକୁ', 'ଫେର', 'ଫେରନ୍ତୁ',
   ],
   continue: [
-    'continue', 'next', 'go ahead', 'aage', 'aage badho', 'आगे', 'आगे बढ़ो', 'अगला',
+    'continue', 'next', 'next step', 'go ahead', 'move on', 'proceed', 'aage', 'aage badho', 'aage chalo', 'agla', 'chalo',
+    'आगे', 'आगे बढ़ो', 'आगे चलो', 'अगला',
     'ଆଗକୁ', 'ଆଗକୁ ବଢ଼', 'ପରବର୍ତ୍ତୀ',
   ],
   helper: [
@@ -86,7 +92,7 @@ const ACTION_WORDS: Record<VoiceAction, string[]> = {
     'next family', 'another family', 'agla parivar', 'अगला परिवार', 'ପରବର୍ତ୍ତୀ ପରିବାର',
   ],
   diagnostics: [
-    'voice check', 'diagnostics', 'test voice', 'test the microphone', 'mic test',
+    'voice check', 'diagnostics', 'test voice', 'test the microphone', 'mic test', 'check mic',
     'आवाज़ जाँच', 'आवाज़ की जाँच', 'माइक जाँच', 'ସ୍ୱର ଯାଞ୍ଚ', 'ମାଇକ ଯାଞ୍ଚ',
   ],
   language: [
@@ -94,13 +100,14 @@ const ACTION_WORDS: Record<VoiceAction, string[]> = {
     'भाषा बदलो', 'भाषा', 'ଭାଷା ବଦଳାଅ', 'ଭାଷା',
   ],
   dont_know: [
-    'i do not know', 'i dont know', 'dont know', 'do not know', 'not sure', 'no idea',
-    'pata nahi', 'nahi pata', 'malum nahi', 'मुझे नहीं पता', 'पता नहीं', 'मालूम नहीं',
+    'i do not know', 'i dont know', 'dont know', 'do not know', 'not sure', 'no idea', 'no clue', 'cant say', 'can not say',
+    'pata nahi', 'pata nahi hai', 'nahi pata', 'malum nahi', 'maloom nahi', 'yaad nahi',
+    'मुझे नहीं पता', 'पता नहीं', 'मालूम नहीं', 'याद नहीं',
     'ମୁଁ ଜାଣି ନାହିଁ', 'ଜଣା ନାହିଁ', 'ମୋତେ ଜଣା ନାହିଁ',
   ],
   something_else: [
-    'something else', 'something else happened', 'another problem', 'different problem',
-    'koi aur', 'kuch aur', 'कुछ और', 'कोई और', 'दूसरी बात', 'ଆଉ କିଛି', 'ଅନ୍ୟ କିଛି',
+    'something else', 'something else happened', 'another problem', 'different problem', 'other problem', 'none of these',
+    'koi aur', 'kuch aur', 'kuch alag', 'दूसरी बात', 'कुछ और', 'कोई और', 'कुछ अलग', 'ଆଉ କିଛି', 'ଅନ୍ୟ କିଛି',
   ],
 };
 

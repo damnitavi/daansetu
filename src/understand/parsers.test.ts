@@ -47,12 +47,24 @@ describe('parseNumber (age)', () => {
 
   it('accepts a class number in the class range', () => {
     expect(parseNumber('class 8', 1, 12)).toBe(8);
+    expect(parseNumber('fifth', 1, 12)).toBe(5);
+    expect(parseNumber('आठवीं', 1, 12)).toBe(8);
+    expect(parseNumber('पाँच', 1, 12)).toBe(5);
   });
 });
 
 describe('parseYesNo', () => {
-  const yes = ['हाँ', 'हां', 'haan', 'ji', 'ହଁ', 'ଠିକ୍ ଅଛି', 'yes'];
-  const no = ['nahi', 'नहीं', 'नही', 'ନାହିଁ', 'no'];
+  const yes = ['हाँ', 'हां', 'haan', 'ji', 'ହଁ', 'ଠିକ୍ ଅଛି', 'yes', 'sure', 'mere paas hai'];
+  const no = [
+    'nahi',
+    'नहीं',
+    'नही',
+    'ନାହିଁ',
+    'no',
+    'mere paas bank account nahi hai',
+    "I don't have a bank account",
+    'नहीं है',
+  ];
 
   it.each(yes)('%s -> yes', (text) => {
     expect(parseYesNo(text)).toBe('yes');

@@ -41,11 +41,19 @@ export function extractFactsByRegex(text: string): Facts {
   const facts: Facts = {};
   const norm = normalize(text);
 
-  const classMatch = norm.match(/(?:class|kaksha|kakshya|कक्षा|श्रेणी|ଶ୍ରେଣୀ)\s*(\d{1,2})/);
+  const classMatch =
+    norm.match(/(?:class|std|standard|grade|kaksha|kakshya|कक्षा|श्रेणी|ଶ୍ରେଣୀ)\s*(\d{1,2})\b/) ??
+    norm.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:class|std|standard|grade|kaksha|kakshya|कक्षा|श्रेणी|ଶ୍ରେଣୀ)\b/);
   if (classMatch) {
     const value = Number(classMatch[1]);
     if (value >= 1 && value <= 12) {
       facts.daughter_class = value;
+      facts.daughter_in_school = true;
+    }
+  } else if (/(?:class|std|standard|grade|kaksha|kakshya|कक्षा|श्रेणी|ଶ୍ରେଣୀ)/i.test(norm)) {
+    const wordClass = parseNumber(norm, 1, 12);
+    if (wordClass !== null) {
+      facts.daughter_class = wordClass;
       facts.daughter_in_school = true;
     }
   }
@@ -56,14 +64,19 @@ export function extractFactsByRegex(text: string): Facts {
   const district = parseDistrict(text);
   if (district && !district.weak) facts.district = district.district.id;
 
-  if (/(bank|बैंक|ବ୍ୟାଙ୍କ|खाता|ଖାତା|passbook|पासबुक|ପାସବୁକ)/i.test(norm)) {
+  if (/(bank|account|jan dhan|बैंक|ବ୍ୟାଙ୍କ|खाता|ଖାତା|passbook|पासबुक|ପାସବୁକ)/i.test(norm)) {
     const yn = parseYesNo(text);
     if (yn === 'yes') facts.has_bank_account = true;
     if (yn === 'no') facts.has_bank_account = false;
   }
 
-  if (/(disability certificate|विकलांगता प्रमाण|दिव्यांग प्रमाण|ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣ)/i.test(norm)) {
-    facts.has_disability_cert = true;
+  if (
+    /(disability certificate|disability card|udid|viklang card|divyang card|विकलांगता प्रमाण|दिव्यांग प्रमाण|विकलांग कार्ड|ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣ)/i.test(
+      norm,
+    )
+  ) {
+    const yn = parseYesNo(text);
+    facts.has_disability_cert = yn === 'no' ? false : true;
   }
 
   return facts;

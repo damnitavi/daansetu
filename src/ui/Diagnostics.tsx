@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { LANGUAGES, t } from '../i18n';
 import type { Lang } from '../i18n';
 import { hasBrowserRecognition, resolveAsrProvider, setAsrOverride, isSecureForMic } from '../voice/config';
+import { probeMicrophone } from '../voice/mic';
 import type { AsrProviderName } from '../voice/config';
 import { TurnManager } from '../voice/turn';
 import { speak, installedVoices, cloudVoiceDisabled } from '../voice/tts';
@@ -228,13 +229,8 @@ export default function Diagnostics() {
     document.documentElement.lang = 'en';
     let alive = true;
     const run = async () => {
-      let permission = 'unknown';
-      try {
-        const status = await navigator.permissions.query({ name: 'microphone' as PermissionName });
-        permission = status.state;
-      } catch {
-        permission = 'not reportable';
-      }
+      // Ask for the device, not the permission state: embedded Chromium lies.
+      const permission = await probeMicrophone();
       if (!alive) return;
       setEnv({ permission, recognition: hasBrowserRecognition(), voices: installedVoices() });
     };

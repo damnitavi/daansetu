@@ -717,6 +717,9 @@ export function reducer(state: State, action: Action): State {
       if (state.screen === 'RESULTS' || state.screen === 'CHECKLIST') return state;
 
       if (code === 'not-allowed' || code === 'audio-capture') {
+        // Set both voiceDown and micBlocked. The auto-listen loop stops safely here.
+        // retryMic() will dispatch SET_MIC_BLOCKED: false + RETRY_LISTEN to clear
+        // voiceDown and re-engage the conversation flow once permission is granted.
         return withPrompt(
           { ...state, voiceDown: true, micBlocked: true },
           [t(state.lang, 'mic_blocked')],
@@ -929,7 +932,9 @@ export function reducer(state: State, action: Action): State {
       return restartSession(state);
 
     case 'RETRY_LISTEN':
-      return withPrompt(state, [], 'listen');
+      // Clear voice-down flags without re-speaking the prompt; retryMic() opens
+      // the microphone immediately after this state update lands.
+      return { ...state, voiceDown: false, micBlocked: false, silenceCount: 0, networkRetries: 0 };
 
     case 'SET_OFFLINE':
       return { ...state, offline: action.offline };

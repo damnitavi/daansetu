@@ -88,12 +88,17 @@ Output tries browser voice for the language, then cloud voice, then text only. I
 recognition, then cloud recognition, then tap only. Every listen call has a watchdog, so a refused
 permission or a silent engine can never leave the screen stuck on "Listening…".
 
-`/diagnostics` reports the truth for the current browser: microphone permission, whether
-`SpeechRecognition` exists, the installed voices with their languages, and whether the cloud voice
-is configured. **If the voice list has no `hi-IN` or `or-IN`, that language is text-only on that
-device until `SPEECH_API_KEY` is set** — the app says so in a banner instead of failing silently.
-A microphone blocked by the browser cannot be worked around by code: allow it in the address bar,
-or use the buttons, which cover every action.
+`/diagnostics` reports the truth for the current browser: a **real microphone probe** (it opens the
+device and releases it, because the Permissions API can report `denied` in embedded Chromium while
+`getUserMedia` still succeeds), whether `SpeechRecognition` exists, the installed voices with their
+languages, and whether cloud speech is configured.
+
+With no `SPEECH_API_KEY`, audio still works: `/api/tts` falls back to a keyless public voice for
+**Hindi and English** (Odia audio needs Sarvam, OpenAI or Google Cloud keys). Recognition in a normal
+Chrome or Edge window needs no key for Hindi and English. Some Electron and headless builds expose
+`SpeechRecognition` but never start it; a 3.5s watchdog catches that and moves to the next provider
+instead of sitting on "Listening…". A genuinely refused microphone cannot be worked around by code:
+allow it in the address bar, or use the buttons, which cover every action.
 
 ### Voice commands
 
