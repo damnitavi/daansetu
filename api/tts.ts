@@ -1,3 +1,3 @@
-import { endpoint } from './_lib/vercel';
+import { endpoint } from './_lib/vercel.js';
 
 export default endpoint('tts');

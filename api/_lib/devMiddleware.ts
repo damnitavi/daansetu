@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { dispatch, isEndpoint } from './handlers';
+import { dispatch, isEndpoint } from './handlers.js';
 
 const MAX_JSON_BYTES = 6_000_000;
 

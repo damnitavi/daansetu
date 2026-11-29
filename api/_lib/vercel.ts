@@ -1,5 +1,5 @@
-import { dispatch } from './handlers';
-import type { EndpointName } from './handlers';
+import { dispatch } from './handlers.js';
+import type { EndpointName } from './handlers.js';
 
 export interface VercelRequestLike {
   method?: string;

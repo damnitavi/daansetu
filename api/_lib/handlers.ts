@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { z } from 'zod';
-import { DISTRICTS } from '../../src/understand/districts';
+import { DISTRICTS } from '../../src/understand/districts.js';
 
 const execFileAsync = promisify(execFile);
 
