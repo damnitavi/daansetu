@@ -1,0 +1,98 @@
+import type { Condition } from './engine';
+import type { Lang } from '../i18n';
+
+/**
+ * Reason templates. A reason is only ever built from a condition that actually
+ * passed, so the app never states a fact the user did not give.
+ */
+const PH: Record<Lang, string> = { en: '{value}', hi: '{value}', or: '{value}' };
+
+type Builder = (condition: Condition, lang: Lang) => string;
+
+const REASONS: Record<string, Builder> = {
+  'age>=': (c, lang) => {
+    const value = String(c.value);
+    if (lang === 'hi') return `आपकी उम्र ${value} साल या अधिक है`;
+    if (lang === 'or') return `ଆପଣଙ୍କ ବୟସ ${value} ବର୍ଷ କିମ୍ବା ଅଧିକ`;
+    return `you are ${value} or older`;
+  },
+  'age<=': (c, lang) => {
+    const value = String(c.value);
+    if (lang === 'hi') return `आपकी उम्र ${value} साल या कम है`;
+    if (lang === 'or') return `ଆପଣଙ୍କ ବୟସ ${value} ବର୍ଷ କିମ୍ବା କମ୍`;
+    return `you are ${value} or younger`;
+  },
+  'district>in': (_c, lang) => {
+    if (lang === 'hi') return 'आप ओडिशा में रहते हैं';
+    if (lang === 'or') return 'ଆପଣ ଓଡ଼ିଶାରେ ରୁହନ୍ତି';
+    return 'you live in Odisha';
+  },
+  'has_bank_account>==': (_c, lang) => {
+    if (lang === 'hi') return 'आपका बैंक खाता है';
+    if (lang === 'or') return 'ଆପଣଙ୍କର ବ୍ୟାଙ୍କ ଖାତା ଅଛି';
+    return 'you have a bank account';
+  },
+  'daughter_in_school>==': (_c, lang) => {
+    if (lang === 'hi') return 'आपकी बेटी स्कूल में पढ़ती है';
+    if (lang === 'or') return 'ଆପଣଙ୍କ ଝିଅ ସ୍କୁଲରେ ପଢ଼ୁଛି';
+    return 'your daughter is studying in school';
+  },
+  'daughter_class><=': (c, lang) => {
+    const value = String(c.value);
+    if (lang === 'hi') return `वह कक्षा ${value} या उससे नीचे पढ़ती है`;
+    if (lang === 'or') return `ସେ ${value} ଶ୍ରେଣୀ କିମ୍ବା ତଳେ ପଢ଼ୁଛି`;
+    return `she is in class ${value} or below`;
+  },
+  'daughter_class>>=': (c, lang) => {
+    const value = String(c.value);
+    if (lang === 'hi') return `वह कक्षा ${value} या उससे ऊपर पढ़ती है`;
+    if (lang === 'or') return `ସେ ${value} ଶ୍ରେଣୀ କିମ୍ବା ଉପରେ ପଢ଼ୁଛି`;
+    return `she is in class ${value} or above`;
+  },
+  'has_disability_cert>==': (_c, lang) => {
+    if (lang === 'hi') return 'परिवार में विकलांगता प्रमाण पत्र है';
+    if (lang === 'or') return 'ପରିବାରରେ ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣପତ୍ର ଅଛି';
+    return 'the family has a disability certificate';
+  },
+};
+
+export function reasonFor(condition: Condition, lang: Lang): string {
+  const key = `${condition.fact}>${condition.op}`;
+  const builder = REASONS[key];
+  if (builder) return builder(condition, lang).replace('{value}', String(condition.value));
+  if (lang === 'hi') return 'आपकी जानकारी इन शर्तों से मिलती है';
+  if (lang === 'or') return 'ଆପଣଙ୍କ ସୂଚନା ଏହି ସର୍ତ୍ତ ସହ ମେଳ ଖାଉଛି';
+  return 'your details match this scheme';
+}
+
+/** The "you will need ..." line for a soft condition that is not satisfied. */
+const NOTES: Record<string, Record<Lang, string>> = {
+  has_bank_account: {
+    en: 'You will need a bank account. It can be opened at any bank.',
+    hi: 'आपको बैंक खाता चाहिए। कोई भी बैंक में खाता खुल सकता है।',
+    or: 'ଆପଣଙ୍କୁ ବ୍ୟାଙ୍କ ଖାତା ଦରକାର। ଯେକୌଣସି ବ୍ୟାଙ୍କରେ ଖାତା ଖୋଲାଯାଇପାରିବ।',
+  },
+  has_disability_cert: {
+    en: 'You will need a disability certificate from the district medical board.',
+    hi: 'आपको ज़िला चिकित्सा बोर्ड से विकलांगता प्रमाण पत्र चाहिए।',
+    or: 'ଆପଣଙ୍କୁ ଜିଲ୍ଲା ଡାକ୍ତରୀ ବୋର୍ଡରୁ ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣପତ୍ର ଦରକାର।',
+  },
+};
+
+export function noteFor(condition: Condition, lang: Lang): string {
+  const note = NOTES[condition.fact];
+  if (note) return note[lang];
+  if (lang === 'hi') return 'कार्यालय में कुछ और कागज़ माँगे जा सकते हैं।';
+  if (lang === 'or') return 'ଅଫିସରେ ଆଉ କିଛି କାଗଜ ମାଗିପାରେ।';
+  return 'The office may ask for one more paper.';
+}
+
+/** Join reasons into a spoken list: "a, b and c". */
+export function joinReasons(reasons: string[], lang: Lang): string {
+  if (reasons.length === 0) return '';
+  if (reasons.length === 1) return reasons[0];
+  const and = lang === 'hi' ? 'और' : lang === 'or' ? 'ଏବଂ' : 'and';
+  return `${reasons.slice(0, -1).join(', ')} ${and} ${reasons[reasons.length - 1]}`;
+}
+
+export const PLACEHOLDER_VALUE = PH.en;

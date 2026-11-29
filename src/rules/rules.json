@@ -1,0 +1,288 @@
+{
+  "_note": "PLACEHOLDER DATA. Every entry is illustrative and verified:false. A named person must verify conditions, documents and where_to_apply against the official source before real use.",
+  "schemes": [
+    {
+      "id": "widow_pension_state",
+      "event": "DEATH_IN_FAMILY",
+      "priority": 1,
+      "names": {
+        "en": "State widow pension",
+        "hi": "राज्य विधवा पेंशन",
+        "or": "ରାଜ୍ୟ ବିଧବା ପେନସନ"
+      },
+      "summary": {
+        "en": "A monthly pension paid by the state to widows.",
+        "hi": "राज्य की ओर से विधवाओं को हर महीने पेंशन।",
+        "or": "ରାଜ୍ୟ ପକ୍ଷରୁ ବିଧବାମାନଙ୍କୁ ମାସିକ ପେନସନ।"
+      },
+      "conditions": [
+        { "fact": "age", "op": ">=", "value": 40 },
+        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["death_certificate", "aadhaar", "bank_passbook", "residence_proof"],
+      "where_to_apply": {
+        "en": "Gram Panchayat or Block office",
+        "hi": "ग्राम पंचायत या ब्लॉक कार्यालय",
+        "or": "ଗ୍ରାମ ପଞ୍ଚାୟତ କିମ୍ବା ବ୍ଲକ ଅଫିସ"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "widow_pension_national",
+      "event": "DEATH_IN_FAMILY",
+      "priority": 2,
+      "names": {
+        "en": "National widow pension",
+        "hi": "राष्ट्रीय विधवा पेंशन",
+        "or": "ଜାତୀୟ ବିଧବା ପେନସନ"
+      },
+      "summary": {
+        "en": "A central government pension for widows below the poverty line.",
+        "hi": "गरीबी रेखा से नीचे की विधवाओं के लिए केंद्र सरकार की पेंशन।",
+        "or": "ଦାରିଦ୍ର୍ୟ ସୀମାରେଖା ତଳେ ଥିବା ବିଧବାମାନଙ୍କ ପାଇଁ କେନ୍ଦ୍ର ସରକାରଙ୍କ ପେନସନ।"
+      },
+      "conditions": [
+        { "fact": "age", "op": ">=", "value": 40 },
+        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["death_certificate", "aadhaar", "bank_passbook", "age_proof"],
+      "where_to_apply": {
+        "en": "Block office or CSC centre",
+        "hi": "ब्लॉक कार्यालय या सीएससी केंद्र",
+        "or": "ବ୍ଲକ ଅଫିସ କିମ୍ବା ସିଏସସି କେନ୍ଦ୍ର"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "family_benefit_support",
+      "event": "DEATH_IN_FAMILY",
+      "priority": 3,
+      "names": {
+        "en": "Family benefit support",
+        "hi": "परिवार सहायता योजना",
+        "or": "ପରିବାର ସହାୟତା ଯୋଜନା"
+      },
+      "summary": {
+        "en": "One-time help with paperwork and urgent family costs.",
+        "hi": "कागज़ी काम और परिवार के तुरंत खर्च में एक बार की मदद।",
+        "or": "କାଗଜପତ୍ର ଓ ପରିବାରର ଆବଶ୍ୟକ ଖର୍ଚ୍ଚ ପାଇଁ ଥରେ ସାହାଯ୍ୟ।"
+      },
+      "conditions": [
+        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["death_certificate", "residence_proof", "aadhaar", "income_certificate"],
+      "where_to_apply": {
+        "en": "Block office, social welfare desk",
+        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क",
+        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "girl_scholarship_primary",
+      "event": "GIRL_IN_SCHOOL",
+      "priority": 4,
+      "names": {
+        "en": "Girl-child scholarship, primary and middle",
+        "hi": "बालिका छात्रवृत्ति, प्राथमिक और मध्य",
+        "or": "ଝିଅ ଛାତ୍ରବୃତ୍ତି, ପ୍ରାଥମିକ ଓ ମାଧ୍ୟମିକ"
+      },
+      "summary": {
+        "en": "Yearly school support for a girl in class 1 to 8.",
+        "hi": "कक्षा 1 से 8 की बालिका के लिए हर साल स्कूल सहायता।",
+        "or": "୧ ରୁ ୮ ଶ୍ରେଣୀର ଝିଅ ପାଇଁ ବର୍ଷକୁ ଥରେ ବିଦ୍ୟାଳୟ ସହାୟତା।"
+      },
+      "conditions": [
+        { "fact": "daughter_in_school", "op": "==", "value": true },
+        { "fact": "daughter_class", "op": "<=", "value": 8 },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["school_enrolment_certificate", "aadhaar", "bank_passbook", "residence_proof"],
+      "where_to_apply": {
+        "en": "School head teacher",
+        "hi": "स्कूल के प्रधान अध्यापक",
+        "or": "ବିଦ୍ୟାଳୟର ପ୍ରଧାନ ଶିକ୍ଷକ"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "girl_scholarship_secondary",
+      "event": "GIRL_IN_SCHOOL",
+      "priority": 5,
+      "names": {
+        "en": "Girl-child scholarship, secondary",
+        "hi": "बालिका छात्रवृत्ति, माध्यमिक",
+        "or": "ଝିଅ ଛାତ୍ରବୃତ୍ତି, ମାଧ୍ୟମିକ"
+      },
+      "summary": {
+        "en": "Yearly school support for a girl in class 9 to 12.",
+        "hi": "कक्षा 9 से 12 की बालिका के लिए हर साल स्कूल सहायता।",
+        "or": "୯ ରୁ ୧୨ ଶ୍ରେଣୀର ଝିଅ ପାଇଁ ବର୍ଷକୁ ଥରେ ବିଦ୍ୟାଳୟ ସହାୟତା।"
+      },
+      "conditions": [
+        { "fact": "daughter_in_school", "op": "==", "value": true },
+        { "fact": "daughter_class", "op": ">=", "value": 9 },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["school_enrolment_certificate", "bank_passbook", "aadhaar"],
+      "where_to_apply": {
+        "en": "School head teacher",
+        "hi": "स्कूल के प्रधान अध्यापक",
+        "or": "ବିଦ୍ୟାଳୟର ପ୍ରଧାନ ଶିକ୍ଷକ"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "girl_education_support",
+      "event": "GIRL_IN_SCHOOL",
+      "priority": 6,
+      "names": {
+        "en": "Education support for girls",
+        "hi": "बालिका शिक्षा सहायता",
+        "or": "ଝିଅ ଶିକ୍ଷା ସହାୟତା"
+      },
+      "summary": {
+        "en": "Books, uniform and travel help for a girl in school.",
+        "hi": "स्कूल जाने वाली बालिका के लिए किताब, यूनिफ़ॉर्म और आने-जाने की मदद।",
+        "or": "ବିଦ୍ୟାଳୟ ଯାଉଥିବା ଝିଅ ପାଇଁ ବହି, ପୋଷାକ ଓ ଯାତାୟାତ ସହାୟତା।"
+      },
+      "conditions": [
+        { "fact": "daughter_in_school", "op": "==", "value": true },
+        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["aadhaar", "school_enrolment_certificate", "bank_passbook"],
+      "where_to_apply": {
+        "en": "Block education office",
+        "hi": "ब्लॉक शिक्षा कार्यालय",
+        "or": "ବ୍ଲକ ଶିକ୍ଷା ଅଫିସ"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "disability_pension",
+      "event": "DISABILITY_ILLNESS",
+      "priority": 7,
+      "names": {
+        "en": "Disability pension",
+        "hi": "विकलांगता पेंशन",
+        "or": "ଦିବ୍ୟାଙ୍ଗ ପେନସନ"
+      },
+      "summary": {
+        "en": "A monthly pension for a person with a certified disability.",
+        "hi": "प्रमाणित विकलांगता वाले व्यक्ति के लिए हर महीने पेंशन।",
+        "or": "ପ୍ରମାଣିତ ଦିବ୍ୟାଙ୍ଗତା ଥିବା ବ୍ୟକ୍ତିଙ୍କ ପାଇଁ ମାସିକ ପେନସନ।"
+      },
+      "conditions": [
+        { "fact": "has_disability_cert", "op": "==", "value": true },
+        { "fact": "age", "op": ">=", "value": 18 },
+        { "fact": "has_bank_account", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["disability_certificate", "aadhaar", "bank_passbook", "residence_proof"],
+      "where_to_apply": {
+        "en": "Block office, social welfare desk",
+        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क",
+        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "udid_card",
+      "event": "DISABILITY_ILLNESS",
+      "priority": 8,
+      "names": {
+        "en": "Disability certificate and UDID card",
+        "hi": "विकलांगता प्रमाण पत्र और यूडीआईडी कार्ड",
+        "or": "ଦିବ୍ୟାଙ୍ଗତା ପ୍ରମାଣପତ୍ର ଓ ୟୁଡିଆଇଡି କାର୍ଡ"
+      },
+      "summary": {
+        "en": "One card that unlocks disability schemes across India.",
+        "hi": "एक कार्ड जो पूरे भारत में विकलांगता योजनाएँ खोलता है।",
+        "or": "ଏକ କାର୍ଡ ଯାହା ସାରା ଭାରତରେ ଦିବ୍ୟାଙ୍ଗ ଯୋଜନା ଖୋଲେ।"
+      },
+      "conditions": [{ "fact": "district", "op": "in", "value": "ALL_ODISHA" }],
+      "documents": ["aadhaar", "residence_proof", "disability_certificate"],
+      "where_to_apply": {
+        "en": "Block office or the UDID portal",
+        "hi": "ब्लॉक कार्यालय या यूडीआईडी पोर्टल",
+        "or": "ବ୍ଲକ ଅଫିସ କିମ୍ବା ୟୁଡିଆଇଡି ପୋର୍ଟାଲ"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "health_cover_families",
+      "event": "DISABILITY_ILLNESS",
+      "priority": 9,
+      "names": {
+        "en": "Health cover for families",
+        "hi": "परिवार के लिए स्वास्थ्य सुरक्षा",
+        "or": "ପରିବାର ପାଇଁ ସ୍ୱାସ୍ଥ୍ୟ ସୁରକ୍ଷା"
+      },
+      "summary": {
+        "en": "Free hospital treatment for eligible families.",
+        "hi": "पात्र परिवारों के लिए अस्पताल में मुफ़्त इलाज।",
+        "or": "ଯୋଗ୍ୟ ପରିବାର ପାଇଁ ଡାକ୍ତରଖାନାରେ ମାଗଣା ଚିକିତ୍ସା।"
+      },
+      "conditions": [
+        { "fact": "district", "op": "in", "value": "ALL_ODISHA" },
+        { "fact": "has_disability_cert", "op": "==", "value": true, "soft": true }
+      ],
+      "documents": ["ration_or_bpl_card", "aadhaar", "residence_proof"],
+      "where_to_apply": {
+        "en": "Block health office or CSC centre",
+        "hi": "ब्लॉक स्वास्थ्य कार्यालय या सीएससी केंद्र",
+        "or": "ବ୍ଲକ ସ୍ୱାସ୍ଥ୍ୟ ଅଫିସ କିମ୍ବା ସିଏସସି କେନ୍ଦ୍ର"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    },
+    {
+      "id": "assistive_aids",
+      "event": "DISABILITY_ILLNESS",
+      "priority": 10,
+      "names": {
+        "en": "Assistive aids support",
+        "hi": "सहायक उपकरण सहायता",
+        "or": "ସହାୟକ ଉପକରଣ ସହାୟତା"
+      },
+      "summary": {
+        "en": "Free or subsidised walking, hearing and vision aids.",
+        "hi": "चलने, सुनने और देखने के उपकरण मुफ़्त या कम कीमत पर।",
+        "or": "ଚାଲିବା, ଶୁଣିବା ଓ ଦେଖିବା ଉପକରଣ ମାଗଣା କିମ୍ବା କମ୍ ଦାମରେ।"
+      },
+      "conditions": [
+        { "fact": "has_disability_cert", "op": "==", "value": true },
+        { "fact": "district", "op": "in", "value": "ALL_ODISHA" }
+      ],
+      "documents": ["disability_certificate", "aadhaar", "residence_proof"],
+      "where_to_apply": {
+        "en": "Block office, social welfare desk",
+        "hi": "ब्लॉक कार्यालय, समाज कल्याण डेस्क",
+        "or": "ବ୍ଲକ ଅଫିସ, ସମାଜ କଲ୍ୟାଣ ଡେସ୍କ"
+      },
+      "source_url": "",
+      "last_verified": null,
+      "verified": false
+    }
+  ]
+}

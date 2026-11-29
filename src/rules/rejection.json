@@ -1,0 +1,94 @@
+{
+  "_note": "Tap labels live in the phrase packs as rej_*. These entries hold the explanation the app reads out. The model may only choose a code; it never writes this text.",
+  "MISSING_DOCUMENT": {
+    "keywords": ["kagaz", "कागज", "कागज़", "document nahi", "दस्तावेज", "certificate nahi", "paper", "ଦଲିଲ", "କାଗଜ", "ଦସ୍ତାବେଜ"],
+    "explain": {
+      "en": "One paper was not attached, so the office could not process the form.",
+      "hi": "एक कागज़ नहीं लगा था, इसलिए कार्यालय फ़ॉर्म आगे नहीं बढ़ा सका।",
+      "or": "ଏକ କାଗଜ ଲାଗି ନ ଥିଲା, ତେଣୁ ଅଫିସ ଆବେଦନ ଆଗେଇ ପାରିଲା ନାହିଁ।"
+    },
+    "fix": {
+      "en": "Take the missing paper from the list to the same office and ask them to attach it to your form. Keep a photo of it.",
+      "hi": "सूची में बचा कागज़ लेकर उसी कार्यालय जाएँ और फ़ॉर्म के साथ लगाने को कहें। उसकी फ़ोटो भी रखें।",
+      "or": "ତାଲିକାରେ ବାକି ଥିବା କାଗଜ ନେଇ ସେହି ଅଫିସକୁ ଯାଆନ୍ତୁ ଓ ଆବେଦନ ସହ ଲଗାଇବାକୁ କୁହନ୍ତୁ। ଏହାର ଫଟୋ ରଖନ୍ତୁ।"
+    }
+  },
+  "NAME_MISMATCH": {
+    "keywords": ["naam alag", "नाम अलग", "नाम गलत", "name mismatch", "name different", "ନାମ ଭିନ୍ନ", "ନାମ ଅଲଗା"],
+    "explain": {
+      "en": "The name on your papers is spelled differently from the name in the official record.",
+      "hi": "आपके कागज़ों पर नाम की वर्तनी सरकारी रिकॉर्ड के नाम से अलग है।",
+      "or": "ଆପଣଙ୍କ କାଗଜରେ ନାମର ଲେଖା ସରକାରୀ ରେକର୍ଡର ନାମଠାରୁ ଅଲଗା ଅଛି।"
+    },
+    "fix": {
+      "en": "Take your Aadhaar and one more paper with the correct spelling to the Block office and ask for a name correction. Keep the receipt.",
+      "hi": "सही वर्तनी वाला आधार और एक और कागज़ लेकर ब्लॉक कार्यालय जाएँ और नाम सुधारने को कहें। रसीद रखें।",
+      "or": "ଠିକ୍ ଲେଖା ଥିବା ଆଧାର ଓ ଆଉ ଏକ କାଗଜ ନେଇ ବ୍ଲକ ଅଫିସକୁ ଯାଇ ନାମ ସଂଶୋଧନ ମାଗନ୍ତୁ। ରସିଦ ରଖନ୍ତୁ।"
+    }
+  },
+  "AGE_PROOF_MISSING": {
+    "keywords": ["umar ka praman", "उम्र प्रमाण", "उमर का प्रमाण", "age proof", "ବୟସ ପ୍ରମାଣ", "ବୟସ ପ୍ରମାଣପତ୍ର"],
+    "explain": {
+      "en": "The office needs a paper that proves your age.",
+      "hi": "कार्यालय को उम्र साबित करने वाला कागज़ चाहिए।",
+      "or": "ଅଫିସକୁ ବୟସ ପ୍ରମାଣ କରୁଥିବା କାଗଜ ଦରକାର।"
+    },
+    "fix": {
+      "en": "Get an age proof from the school, hospital or Gram Panchayat that shows your date of birth, then submit it with the application number.",
+      "hi": "स्कूल, अस्पताल या ग्राम पंचायत से जन्म तिथि वाला प्रमाण लें, फिर आवेदन संख्या के साथ जमा करें।",
+      "or": "ବିଦ୍ୟାଳୟ, ଡାକ୍ତରଖାନା କିମ୍ବା ଗ୍ରାମ ପଞ୍ଚାୟତରୁ ଜନ୍ମ ତାରିଖ ଥିବା ପ୍ରମାଣ ନେଇ ଆବେଦନ ନମ୍ବର ସହ ଦାଖଲ କରନ୍ତୁ।"
+    }
+  },
+  "BANK_NOT_LINKED": {
+    "keywords": ["bank link", "खाता जुड़ा", "खाता लिंक", "aadhaar link", "ବ୍ୟାଙ୍କ", "ଖାତା ଲିଙ୍କ", "bank account"],
+    "explain": {
+      "en": "The bank account was not linked to the scheme, or the account details did not match.",
+      "hi": "बैंक खाता योजना से जुड़ा नहीं था, या खाते का विवरण मेल नहीं खाया।",
+      "or": "ବ୍ୟାଙ୍କ ଖାତା ଯୋଜନା ସହ ଯୋଡ଼ା ହୋଇ ନ ଥିଲା, କିମ୍ବା ଖାତା ବିବରଣୀ ମେଳ ଖାଇ ନ ଥିଲା।"
+    },
+    "fix": {
+      "en": "Take your passbook and Aadhaar to the bank, ask them to link the account with Aadhaar, then give the account number to the office again.",
+      "hi": "पासबुक और आधार लेकर बैंक जाएँ, खाते को आधार से जोड़ने को कहें, फिर खाता संख्या कार्यालय में दोबारा दें।",
+      "or": "ପାସବୁକ ଓ ଆଧାର ନେଇ ବ୍ୟାଙ୍କକୁ ଯାଇ ଖାତାକୁ ଆଧାର ସହ ଯୋଡ଼ିବାକୁ କୁହନ୍ତୁ, ତାପରେ ଖାତା ନମ୍ବର ଅଫିସକୁ ପୁଣି ଦିଅନ୍ତୁ।"
+    }
+  },
+  "INCOMPLETE_FORM": {
+    "keywords": ["adhura", "अधूरा", "फ़ॉर्म अधूरा", "incomplete", "form adhura", "ଅଧୁରା", "ଫର୍ମ ଅଧୁରା"],
+    "explain": {
+      "en": "A column in the form was left empty.",
+      "hi": "फ़ॉर्म में कोई खाना खाली छूट गया था।",
+      "or": "ଆବେଦନରେ କୌଣସି ଘର ଖାଲି ରହିଯାଇଥିଲା।"
+    },
+    "fix": {
+      "en": "Ask the office which column is empty, fill it with the help of a CSC operator, and submit again. Asking for help is free.",
+      "hi": "कार्यालय से पूछें कौन सा खाना खाली है, सीएससी कर्मचारी की मदद से भरें, और फिर जमा करें। मदद मुफ़्त है।",
+      "or": "ଅଫିସରେ କେଉଁ ଘର ଖାଲି ଅଛି ପଚାରନ୍ତୁ, ସିଏସସି କର୍ମଚାରୀଙ୍କ ସାହାଯ୍ୟରେ ପୂରଣ କରି ପୁଣି ଦାଖଲ କରନ୍ତୁ। ସାହାଯ୍ୟ ମାଗଣା।"
+    }
+  },
+  "WRONG_OFFICE": {
+    "keywords": ["galat office", "गलत कार्यालय", "गलत दफ़्तर", "wrong office", "ଭୁଲ ଅଫିସ", "ଅନ୍ୟ ଅଫିସ"],
+    "explain": {
+      "en": "The form reached an office that does not handle this scheme.",
+      "hi": "फ़ॉर्म ऐसे कार्यालय पहुँचा जो यह योजना नहीं देखता।",
+      "or": "ଆବେଦନ ଏପରି ଅଫିସକୁ ପହଞ୍ଚିଲା ଯାହା ଏହି ଯୋଜନା ଦେଖେ ନାହିଁ।"
+    },
+    "fix": {
+      "en": "Ask the office which desk handles this scheme, or go to your Block office social welfare desk. They will forward it.",
+      "hi": "कार्यालय से पूछें यह योजना कौन सा डेस्क देखता है, या अपने ब्लॉक कार्यालय के समाज कल्याण डेस्क जाएँ। वे आगे भेज देंगे।",
+      "or": "ଏହି ଯୋଜନା କେଉଁ ଡେସ୍କ ଦେଖେ ପଚାରନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ ବ୍ଲକ ଅଫିସର ସମାଜ କଲ୍ୟାଣ ଡେସ୍କକୁ ଯାଆନ୍ତୁ। ସେମାନେ ଆଗକୁ ପଠାଇବେ।"
+    }
+  },
+  "OTHER": {
+    "keywords": [],
+    "explain": {
+      "en": "The letter does not say clearly why it was rejected.",
+      "hi": "पत्र में साफ़ नहीं लिखा है कि आवेदन क्यों रद्द हुआ।",
+      "or": "ଚିଠିରେ ସ୍ପଷ୍ଟ ଲେଖା ନାହିଁ ଯେ ଆବେଦନ କାହିଁକି ରଦ୍ଦ ହେଲା।"
+    },
+    "fix": {
+      "en": "Take your rejection letter to the Block office and ask what to correct. The service is free.",
+      "hi": "अपना रद्द होने का पत्र लेकर ब्लॉक कार्यालय जाएँ और पूछें क्या सुधारना है। यह सेवा मुफ़्त है।",
+      "or": "ଆପଣଙ୍କ ରଦ୍ଦ ଚିଠି ନେଇ ବ୍ଲକ ଅଫିସକୁ ଯାଇ କଣ ସଂଶୋଧନ କରିବାକୁ ପଡ଼ିବ ପଚାରନ୍ତୁ। ଏହି ସେବା ମାଗଣା।"
+    }
+  }
+}
