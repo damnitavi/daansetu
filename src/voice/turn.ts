@@ -204,12 +204,8 @@ export class TurnManager {
   async probe(lang: Lang, kind: 'webspeech' | 'cloud', opts?: ListenOptions): Promise<AsrResult> {
     const provider: AsrProvider = kind === 'webspeech' ? new WebSpeechAsr() : new CloudAsr();
     this.provider?.cancel();
-    this.provider = provider;
-    this.setStage('listening');
     try {
-      const result = await provider.listen(lang, opts);
-      this.setStage('idle');
-      return result;
+      return await this.runProvider(lang, provider, opts ?? {});
     } catch (error) {
       this.setStage('idle');
       throw error;
