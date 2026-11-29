@@ -43,7 +43,7 @@ describe('Sarvam speech requests', () => {
       text: 'বাংলা',
       language_code: 'bn-IN',
       model: 'bulbul:v3',
-      speaker: 'simran',
+      speaker: 'ishita',
     });
     expect(body).not.toHaveProperty('inputs');
     expect(body).not.toHaveProperty('target_language_code');

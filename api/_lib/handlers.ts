@@ -574,7 +574,7 @@ export async function handleTts(body: unknown, env: Env): Promise<CoreResponse> 
         body: JSON.stringify({
           text,
           language_code: SARVAM_LOCALE[lang] ?? 'hi-IN',
-          speaker: 'simran',
+          speaker: 'ishita',
           model: 'bulbul:v3',
           pace: 0.9,
           speech_sample_rate: 22050,
