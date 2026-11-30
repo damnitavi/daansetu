@@ -558,13 +558,13 @@ export async function handleTts(body: unknown, env: Env): Promise<CoreResponse> 
 
   if (provider === 'public') {
     const audio = await publicTts(text, lang);
-    if (!audio) return error(503, 'speech_not_configured');
-    return ok({ audioBase64: audio, mimeType: 'audio/mpeg' });
+    if (audio) return ok({ audioBase64: audio, mimeType: 'audio/mpeg' });
+    if (!key) return error(503, 'speech_not_configured');
   }
   if (!key || provider === 'none') return error(503, 'speech_not_configured');
 
   try {
-    if (provider === 'sarvam') {
+    if (provider === 'sarvam' || provider === 'public') {
       const response = await fetch('https://api.sarvam.ai/text-to-speech', {
         method: 'POST',
         headers: {

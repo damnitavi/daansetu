@@ -124,20 +124,25 @@ export function cloudVoiceDisabled(): boolean {
 async function browserVoice(lang: Lang): Promise<SpeechSynthesisVoice | null> {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = await waitForVoices();
-  const locale = SPEECH_LOCALE[lang].toLowerCase();
-  const prefix = locale.split('-')[0];
+  // Some browser voice catalogs use the three-letter Odia code (`od`) rather
+  // than the ISO 639-1 code (`or`) used by the app and Web Speech API.
+  const locales = [SPEECH_LOCALE[lang], ...(lang === 'or' ? ['od-IN', 'od'] : [])].map((value) =>
+    value.toLowerCase(),
+  );
+  const voiceLocales = voices.map((voice) => voice.lang.toLowerCase().replace(/_/g, '-'));
   return (
-    voices.find((voice) => voice.lang.toLowerCase() === locale) ??
-    voices.find((voice) => voice.lang.toLowerCase().replace('_', '-').startsWith(`${prefix}-`)) ??
-    voices.find((voice) => voice.lang.toLowerCase() === prefix) ??
+    voices.find((_, index) => locales.includes(voiceLocales[index])) ??
+    voices.find((_, index) =>
+      locales.some((locale) => voiceLocales[index].startsWith(`${locale.split('-')[0]}-`)),
+    ) ??
     null
   );
 }
 
-function speakWithBrowser(text: string, voice: SpeechSynthesisVoice, signal?: AbortSignal): Promise<void> {
+function speakWithBrowser(text: string, voice: SpeechSynthesisVoice, signal?: AbortSignal): Promise<boolean> {
   return new Promise((resolve) => {
     if (signal?.aborted) {
-      resolve();
+      resolve(false);
       return;
     }
     const utterance = new SpeechSynthesisUtterance(text);
@@ -146,12 +151,12 @@ function speakWithBrowser(text: string, voice: SpeechSynthesisVoice, signal?: Ab
     utterance.rate = 0.9;
     utterance.pitch = 1;
     let settled = false;
-    const finish = () => {
+    const finish = (played: boolean) => {
       if (settled) return;
       settled = true;
       window.clearTimeout(safety);
       signal?.removeEventListener('abort', onAbort);
-      resolve();
+      resolve(played);
     };
     const onAbort = () => {
       try {
@@ -159,7 +164,7 @@ function speakWithBrowser(text: string, voice: SpeechSynthesisVoice, signal?: Ab
       } catch {
         /* ignore */
       }
-      finish();
+      finish(false);
     };
     const safety = window.setTimeout(() => {
       try {
@@ -167,16 +172,16 @@ function speakWithBrowser(text: string, voice: SpeechSynthesisVoice, signal?: Ab
       } catch {
         /* ignore */
       }
-      finish();
+      finish(false);
     }, 20000);
-    utterance.onend = finish;
-    utterance.onerror = finish;
+    utterance.onend = () => finish(true);
+    utterance.onerror = () => finish(false);
     signal?.addEventListener('abort', onAbort, { once: true });
     try {
       window.speechSynthesis.resume();
       window.speechSynthesis.speak(utterance);
     } catch {
-      finish();
+      finish(false);
     }
   });
 }
@@ -290,9 +295,19 @@ export async function speak(
   if (voice) {
     options.onStart?.();
     const sentences = splitSentences(clean);
-    for (const sentence of sentences) {
+    for (let i = 0; i < sentences.length; i += 1) {
       if (options.signal?.aborted) break;
-      await speakWithBrowser(sentence, voice, options.signal);
+      if (await speakWithBrowser(sentences[i], voice, options.signal)) continue;
+      if (options.signal?.aborted) return { provider: 'text', silent: true };
+
+      // Some desktop engines expose voices but fail to play them. Try the
+      // server voice for this and remaining sentences instead of claiming success.
+      for (const remaining of sentences.slice(i)) {
+        if (!(await cloudAudio(remaining, lang, options.signal))) {
+          return { provider: 'text', silent: true };
+        }
+      }
+      return { provider: 'cloud', silent: false };
     }
     return { provider: 'browser', silent: false };
   }

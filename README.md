@@ -86,6 +86,10 @@ installed for the language still speaks, and the tap path completes every flow. 
 and the model paths return `503`, which the client treats as "this provider is unavailable" and
 answers by trying the other provider once, never as a dead end.
 
+For deployed Odia speech output, configure `SPEECH_PROVIDER` and `SPEECH_API_KEY` in the hosting
+provider's server-side environment settings. The keyless public preview only supports Hindi and
+English; no browser voice is guaranteed to include Odia.
+
 ### Voice: what it actually needs
 
 Output tries browser voice for the language, then cloud voice, then text only. Input tries browser

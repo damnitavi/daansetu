@@ -62,4 +62,21 @@ describe('Sarvam speech requests', () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1]?.body as string) as Record<string, unknown>;
     expect(body.language_code).toBe('od-IN');
   });
+
+  it('falls back to keyed Sarvam TTS for Odia when the public provider has no Odia voice', async () => {
+    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => ({
+      ok: true,
+      json: async () => ({ audios: ['audio-data'] }),
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await handleTts(
+      { text: 'ନମସ୍କାର', lang: 'or' },
+      { SPEECH_PROVIDER: 'public', SPEECH_API_KEY: 'test-key' },
+    );
+
+    expect(result.status).toBe(200);
+    const body = JSON.parse(fetchMock.mock.calls[0][1]?.body as string) as Record<string, unknown>;
+    expect(body.language_code).toBe('od-IN');
+  });
 });
