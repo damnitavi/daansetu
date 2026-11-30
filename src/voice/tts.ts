@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n';
+import { t } from '../i18n';
 import { SPEECH_LOCALE } from './config';
 
 export type TtsProviderName = 'clip' | 'browser' | 'cloud' | 'text';
@@ -340,7 +341,7 @@ export async function hasSpeechOutput(lang: Lang): Promise<'browser' | 'cloud' |
     const response = await fetch('/api/tts', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text: '.', lang }),
+      body: JSON.stringify({ text: t(lang, 'greeting'), lang }),
     });
     return response.ok ? 'cloud' : null;
   } catch {

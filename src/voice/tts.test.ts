@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { speak } from './tts';
+import { hasSpeechOutput, speak } from './tts';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -60,5 +60,18 @@ describe('speech output fallback', () => {
 
     expect(result).toEqual({ provider: 'browser', silent: false });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('probes cloud speech with a real localized greeting', async () => {
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => ({ ok: true }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(hasSpeechOutput('or')).resolves.toBe('cloud');
+
+    const request = fetchMock.mock.calls[0][1];
+    const body = JSON.parse(request?.body as string) as { text: string; lang: string };
+    expect(body.lang).toBe('or');
+    expect(body.text).toContain('ନମସ୍କାର');
+    expect(body.text).not.toBe('.');
   });
 });
