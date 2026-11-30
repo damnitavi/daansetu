@@ -19,7 +19,9 @@ export type Screen =
   | 'REJECTION_FIX'
   | 'OUT_OF_SCOPE'
   | 'END'
-  | 'TRACKER';
+  | 'TRACKER'
+  | 'WALLET'
+  | 'SCAN';
 
 export interface Prompt {
   /** Increments every time new speech is due; the app plays each id once. */

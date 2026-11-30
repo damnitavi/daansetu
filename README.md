@@ -139,6 +139,22 @@ Local development mounts the same handlers at `/api/*` through a Vite middleware
 | `/api/classify-rejection` | text, lang | `{ code }` | 5 s |
 | `/api/check-document` | image base64, docType, lang | `{ fields }` — strict, no ID numbers | 12 s |
 
+### Document wallet (on-device only)
+
+After a photo check the person may keep their own copy on the phone. Copies live in
+IndexedDB (`daansetu.wallet`), never on a server and never in localStorage:
+
+- the photo is downscaled to a 640 px JPEG before it is stored;
+- the record holds only the fields the checker already displayed — `DocFields` has
+  no ID-number field, so none can be saved;
+- opening the wallet re-runs `checkDocument()` on the saved details with today's
+  date, so a stale income or residence certificate turns amber by itself;
+- `wallet_*` copy in all four languages always ends at "confirm at the office";
+  the screen also states that a paper cannot be confirmed genuine;
+- the person can delete one paper or all of them, and the wallet keeps at most 24;
+- when a browser blocks IndexedDB the wallet falls back to an in-memory store and
+  says plainly that papers cannot be kept.
+
 ---
 
 ## Privacy

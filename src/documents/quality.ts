@@ -17,6 +17,8 @@ export interface PhotoQuality {
 export const QUALITY = {
   analysisSize: 480,
   uploadSize: 1280,
+  /** Small copy kept on the phone when the person saves the paper. */
+  thumbSize: 640,
   /** Laplacian variance below this reads as camera shake or missed focus. */
   minSharpness: 55,
   minBrightness: 55,
@@ -127,6 +129,8 @@ export interface PreparedPhoto {
   quality: PhotoQuality;
   base64: string;
   mimeType: string;
+  /** Small JPEG data URL, only used if the person chooses to save the paper. */
+  thumb: string;
 }
 
 /** Measure the photo, then downscale it for a single one-time upload. */
@@ -144,7 +148,11 @@ export async function preparePhoto(file: File): Promise<PreparedPhoto> {
 
     const upload = await canvasFrom(bitmap, QUALITY.uploadSize);
     const dataUrl = upload.canvas.toDataURL('image/jpeg', 0.8);
-    return { quality, base64: dataUrl.split(',')[1] ?? '', mimeType: 'image/jpeg' };
+    const thumb = (await canvasFrom(bitmap, QUALITY.thumbSize)).canvas.toDataURL(
+      'image/jpeg',
+      0.7,
+    );
+    return { quality, base64: dataUrl.split(',')[1] ?? '', mimeType: 'image/jpeg', thumb };
   } finally {
     bitmap.close();
   }

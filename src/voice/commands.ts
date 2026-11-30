@@ -25,7 +25,10 @@ export type VoiceAction =
   | 'diagnostics'
   | 'language'
   | 'dont_know'
-  | 'something_else';
+  | 'something_else'
+  | 'wallet'
+  | 'save_doc'
+  | 'scan';
 
 export interface CommandMatch {
   action: VoiceAction;
@@ -104,6 +107,24 @@ const ACTION_WORDS: Record<VoiceAction, string[]> = {
     'pata nahi', 'pata nahi hai', 'nahi pata', 'malum nahi', 'maloom nahi', 'yaad nahi',
     'मुझे नहीं पता', 'पता नहीं', 'मालूम नहीं', 'याद नहीं',
     'ମୁଁ ଜାଣି ନାହିଁ', 'ଜଣା ନାହିଁ', 'ମୋତେ ଜଣା ନାହିଁ',
+  ],
+  wallet: [
+    'my documents', 'saved documents', 'show my documents', 'my papers', 'my saved papers', 'document wallet', 'wallet',
+    'mere documents', 'mere kagaz', 'save kiye kagaz', 'mera wallet',
+    'मेरे कागज़', 'सेव किए कागज़', 'मेरे दस्तावेज़', 'मेरा बटुआ',
+    'ମୋ କାଗଜ', 'ସେଭ୍ କରିଥିବା କାଗଜ', 'ମୋ ଦସ୍ତାବେଜ',
+  ],
+  scan: [
+    'scan a paper', 'scan a document', 'scan document', 'scan paper', 'scan', 'take a photo of a paper',
+    'kagaz scan karo', 'scan karo',
+    'कागज़ स्कैन करो', 'स्कैन करो',
+    'କାଗଜ ସ୍କାନ୍ କର', 'ସ୍କାନ୍ କର',
+  ],
+  save_doc: [
+    'save this', 'save it', 'save document', 'save this paper', 'save the paper', 'save on my phone', 'keep a copy', 'save',
+    'isko save karo', 'save karo', 'is kagaz ko save karo', 'phone mein rakh',
+    'इसे सेव करो', 'सेव करो', 'कागज़ सेव करो', 'फ़ोन में रखो',
+    'ଏହା ସେଭ୍ କର', 'ସେଭ୍ କର', 'କାଗଜ ସେଭ୍ କର', 'ଫୋନରେ ରଖ',
   ],
   something_else: [
     'something else', 'something else happened', 'another problem', 'different problem', 'other problem', 'none of these',

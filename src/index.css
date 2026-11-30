@@ -624,9 +624,16 @@ h1.display {
   display: grid;
   gap: 0.4rem;
 }
-.field label {
+.field label,
+.field > span {
   font-size: 17px;
   font-weight: 600;
+}
+
+/* Typed document details, used when the photo reader is not configured ---- */
+.manual-form {
+  display: grid;
+  gap: 0.7rem;
 }
 .input {
   min-height: 56px;
@@ -794,6 +801,110 @@ h1.display {
   border-color: #b6d3c6;
   background: var(--brand-wash);
   color: var(--brand-deep);
+}
+
+/* Document wallet --------------------------------------------------------- */
+.wallet {
+  display: grid;
+  gap: 0.75rem;
+}
+.wallet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.wallet-list {
+  display: grid;
+  gap: 0.6rem;
+}
+.wallet-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.wallet-card[data-status='green'] {
+  border-left: 5px solid var(--brand);
+}
+.wallet-card[data-status='amber'] {
+  border-left: 5px solid #c98a2e;
+}
+.wallet-card[data-status='red'] {
+  border-left: 5px solid var(--alert);
+}
+.wallet-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  background: transparent;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.wallet-row:hover,
+.wallet-row:focus-visible {
+  background: var(--brand-wash);
+}
+.wallet-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  flex: none;
+  background: #fff;
+}
+.wallet-meta {
+  display: grid;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+.wallet-name {
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.wallet-date {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.wallet-badge {
+  justify-self: start;
+  margin-top: 0.2rem;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+}
+.wallet-badge.green {
+  background: var(--brand-wash);
+  color: var(--brand-deep);
+}
+.wallet-badge.amber {
+  background: #fdf1de;
+  color: #7a3f12;
+}
+.wallet-badge.red {
+  background: var(--alert-wash);
+  color: #6e2606;
+}
+.wallet-detail {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0 0.75rem 0.85rem;
+}
+.wallet-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .demo-banner {

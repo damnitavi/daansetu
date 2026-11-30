@@ -25,6 +25,10 @@ export const DOC_TYPES = [
 export type KnownDocType = (typeof DOC_TYPES)[number];
 export type DocType = KnownDocType | 'unknown';
 
+export function isKnownDocType(value: unknown): value is KnownDocType {
+  return typeof value === 'string' && (DOC_TYPES as readonly string[]).includes(value);
+}
+
 export interface DocFields {
   document_type: DocType;
   name: string | null;
@@ -38,6 +42,21 @@ export interface DocFields {
   district: string | null;
   readable: boolean;
   id_number_present: boolean;
+}
+
+/**
+ * Shape guard for anything that crosses the network or storage boundary.
+ * The server schema already strips undeclared keys; this protects the client
+ * from a stale or corrupted saved record as well.
+ */
+export function isDocFields(value: unknown): value is DocFields {
+  if (!value || typeof value !== 'object') return false;
+  const fields = value as Record<string, unknown>;
+  return (
+    typeof fields.readable === 'boolean' &&
+    typeof fields.document_type === 'string' &&
+    typeof fields.id_number_present === 'boolean'
+  );
 }
 
 export type DocIssue =
@@ -208,7 +227,8 @@ export type DocumentCheckKnown = { age?: number | null; district?: string | null
 
 export interface DocCheckInput {
   lang: Lang;
-  expectedDocId: KnownDocType;
+  /** 'unknown' means "no expectation": only readability can be judged. */
+  expectedDocId: DocType;
   expectedDocName: string;
   fields: DocFields;
   known: DocumentCheckKnown;
@@ -230,22 +250,23 @@ export function checkDocument({
   const notes: string[] = [];
   const doc = expectedDocName;
   const detected = fields.document_type;
+  const expected = isKnownDocType(expectedDocId) ? expectedDocId : null;
 
   if (!fields.readable) issues.push('unreadable');
   else if (detected === 'unknown') issues.push('unknown_document');
-  else if (detected !== expectedDocId) issues.push('wrong_document');
+  else if (expected && detected !== expected) issues.push('wrong_document');
 
   if (!issues.includes('unreadable') && !issues.includes('wrong_document')) {
-    if (NEEDS_DATE.includes(expectedDocId) && !parseDate(fields.date)) {
+    if (expected && NEEDS_DATE.includes(expected) && !parseDate(fields.date)) {
       issues.push('missing_date');
     }
-    if (NEEDS_SEAL.includes(expectedDocId) && fields.has_seal === false && fields.has_signature === false) {
+    if (expected && NEEDS_SEAL.includes(expected) && fields.has_seal === false && fields.has_signature === false) {
       issues.push('missing_seal');
     }
 
     const expiry = parseDate(fields.expiry_date);
     const issued = parseDate(fields.date);
-    const maxMonths = MAX_AGE_MONTHS[expectedDocId];
+    const maxMonths = expected ? MAX_AGE_MONTHS[expected] : undefined;
     if (expiry && expiry < now) issues.push('expired');
     else if (maxMonths && issued && monthsBetween(issued, now) > maxMonths) issues.push('expired');
 

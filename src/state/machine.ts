@@ -59,6 +59,10 @@ export type Action =
   | { type: 'CLEAR_FAMILIES' }
   | { type: 'OPEN_TRACKER' }
   | { type: 'CLOSE_TRACKER' }
+  | { type: 'OPEN_WALLET' }
+  | { type: 'CLOSE_WALLET' }
+  | { type: 'OPEN_SCAN' }
+  | { type: 'CLOSE_SCAN' }
   | { type: 'RESTART' }
   | { type: 'RETRY_LISTEN' }
   | { type: 'SET_OFFLINE'; offline: boolean }
@@ -381,6 +385,33 @@ function closeRejection(state: State): State {
   return restate({ ...state, screen: state.returnScreen, rejection: { code: null } });
 }
 
+function openWalletScreen(state: State): State {
+  if (!state.langChosen) return state;
+  const returnScreen = state.screen === 'WALLET' ? state.returnScreen : state.screen;
+  return withPrompt(
+    { ...state, screen: 'WALLET', returnScreen, question: null, silenceCount: 0 },
+    [t(state.lang, 'ui_wallet'), t(state.lang, 'wallet_privacy')],
+    'none',
+  );
+}
+
+function closeWalletScreen(state: State): State {
+  if (state.screen !== 'WALLET') return state;
+  return restate({ ...state, screen: state.returnScreen });
+}
+
+/** Standalone scan: choose a paper, then photograph it. Works without the flow. */
+function openScanScreen(state: State): State {
+  const returnScreen = ['SCAN', 'WALLET'].includes(state.screen)
+    ? state.returnScreen
+    : state.screen;
+  return withPrompt(
+    { ...state, screen: 'SCAN', returnScreen, question: null, silenceCount: 0 },
+    [t(state.lang, 'scan_intro')],
+    'none',
+  );
+}
+
 /** Rebuild the current screen's prompt, used after a language change. */
 export function restate(state: State): State {
   const s = { ...state, langOffer: null };
@@ -417,6 +448,10 @@ export function restate(state: State): State {
       return enterEnd(s);
     case 'TRACKER':
       return speechOff(s);
+    case 'WALLET':
+      return withPrompt(s, [t(s.lang, 'ui_wallet'), t(s.lang, 'wallet_privacy')], 'none');
+    case 'SCAN':
+      return withPrompt(s, [t(s.lang, 'scan_intro')], 'none');
     default:
       return s;
   }
@@ -926,6 +961,20 @@ export function reducer(state: State, action: Action): State {
       );
 
     case 'CLOSE_TRACKER':
+      return restate({ ...state, screen: state.returnScreen });
+
+    case 'OPEN_WALLET':
+      return openWalletScreen(state);
+
+    case 'CLOSE_WALLET':
+      return closeWalletScreen(state);
+
+    case 'OPEN_SCAN':
+      if (!state.langChosen) return state;
+      return openScanScreen(state);
+
+    case 'CLOSE_SCAN':
+      if (state.screen !== 'SCAN') return state;
       return restate({ ...state, screen: state.returnScreen });
 
     case 'RESTART':

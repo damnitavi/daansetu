@@ -30,6 +30,8 @@ import { Checklist } from './ui/Checklist';
 import { RejectionExplanation, RejectionReasons } from './ui/RejectionFix';
 import { HelperTracker } from './ui/HelperTracker';
 import { DocumentPhoto } from './ui/DocumentPhoto';
+import { DocumentWallet } from './ui/DocumentWallet';
+import { DocumentScan } from './ui/DocumentScan';
 import { DebugBox } from './ui/DebugBox';
 import { TextInput } from './ui/TextInput';
 import { Icon } from './ui/Icons';
@@ -43,6 +45,8 @@ const VOICE_SCREENS: Screen[] = [
   'SWEEP',
   'REJECTION_FIX',
   'RESULTS',
+  'WALLET',
+  'SCAN',
 ];
 
 type MicState = 'unknown' | 'prompt' | 'granted' | 'denied' | 'unsupported' | 'insecure';
@@ -53,6 +57,8 @@ const SECTION_LABEL: Partial<Record<Screen, string>> = {
   CHECKLIST: 'ui_checklist',
   REJECTION_FIX: 'ui_rejection_title',
   TRACKER: 'ui_tracker',
+  WALLET: 'ui_wallet',
+  SCAN: 'ui_scan',
   END: 'ck_title',
 };
 
@@ -78,6 +84,10 @@ export default function App() {
   const noticeTimer = useRef<number | undefined>(undefined);
   const [noAudio, setNoAudio] = useState(false);
   const [langMenu, setLangMenu] = useState(false);
+  /** Bumped when a paper is saved, so the wallet list reloads. */
+  const [walletVersion, setWalletVersion] = useState(0);
+  /** The save button of the scan currently on screen, for the spoken command. */
+  const saveDocRef = useRef<(() => void) | null>(null);
   const [online, setOnline] = useState(() =>
     typeof navigator === 'undefined' ? true : navigator.onLine,
   );
@@ -395,6 +405,14 @@ export default function App() {
     void turnRef.current?.speak([text], stateRef.current.lang);
   };
 
+  const registerSaveDoc = useCallback((fn: (() => void) | null) => {
+    saveDocRef.current = fn;
+  }, []);
+
+  const paperSaved = useCallback(() => {
+    setWalletVersion((value) => value + 1);
+  }, []);
+
   const changeLanguage = (next: Lang) => {
     setLangMenu(false);
     dispatch({ type: 'SET_LANG', lang: next });
@@ -454,6 +472,14 @@ export default function App() {
           dispatch({ type: 'CLOSE_TRACKER' });
           return true;
         }
+        if (current.screen === 'WALLET') {
+          dispatch({ type: 'CLOSE_WALLET' });
+          return true;
+        }
+        if (current.screen === 'SCAN') {
+          dispatch({ type: 'CLOSE_SCAN' });
+          return true;
+        }
         return cannotDo();
       case 'next_family':
         if (current.helperMode && current.screen === 'CHECKLIST') {
@@ -469,6 +495,16 @@ export default function App() {
         return true;
       case 'tracker':
         dispatch({ type: 'OPEN_TRACKER' });
+        return true;
+      case 'wallet':
+        dispatch({ type: 'OPEN_WALLET' });
+        return true;
+      case 'save_doc':
+        if (current.screen !== 'DOCUMENTS' || !saveDocRef.current) return cannotDo();
+        saveDocRef.current();
+        return true;
+      case 'scan':
+        dispatch({ type: 'OPEN_SCAN' });
         return true;
       case 'helper':
         dispatch({ type: 'TOGGLE_HELPER' });
@@ -733,6 +769,7 @@ export default function App() {
             <DocumentList lang={lang} docIds={state.docQueue} status={state.docStatus} />
             {currentDoc ? (
               <DocumentPhoto
+                key={currentDoc}
                 lang={lang}
                 docId={currentDoc}
                 known={{
@@ -740,9 +777,42 @@ export default function App() {
                   district: typeof state.facts.district === 'string' ? state.facts.district : null,
                 }}
                 onSpeak={speakText}
+                onSaved={paperSaved}
+                onOpenWallet={() => dispatch({ type: 'OPEN_WALLET' })}
+                registerSave={registerSaveDoc}
               />
             ) : null}
           </div>
+        );
+
+      case 'SCAN':
+        return (
+          <DocumentScan
+            lang={lang}
+            known={{
+              age: typeof state.facts.age === 'number' ? state.facts.age : null,
+              district: typeof state.facts.district === 'string' ? state.facts.district : null,
+            }}
+            onSpeak={speakText}
+            onSaved={paperSaved}
+            onOpenWallet={() => dispatch({ type: 'OPEN_WALLET' })}
+            registerSave={registerSaveDoc}
+          />
+        );
+
+      case 'WALLET':
+        return (
+          <DocumentWallet
+            lang={lang}
+            known={{
+              age: typeof state.facts.age === 'number' ? state.facts.age : null,
+              district: typeof state.facts.district === 'string' ? state.facts.district : null,
+            }}
+            refreshKey={walletVersion}
+            onSpeak={speakText}
+            onScan={() => dispatch({ type: 'OPEN_SCAN' })}
+            onClose={() => dispatch({ type: 'CLOSE_WALLET' })}
+          />
         );
 
       case 'CHECKLIST':
@@ -864,6 +934,21 @@ export default function App() {
             <Icon name="users" size={17} />
             <span className="helper-label">{t(lang, 'ui_helper')}</span>
           </button>
+
+          {state.langChosen ? (
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={screen === 'WALLET'}
+              onClick={() =>
+                dispatch({ type: screen === 'WALLET' ? 'CLOSE_WALLET' : 'OPEN_WALLET' })
+              }
+              title={t(lang, 'ui_wallet')}
+            >
+              <Icon name="doc" size={17} />
+              <span className="helper-label">{t(lang, 'ui_wallet')}</span>
+            </button>
+          ) : null}
 
           {state.helperMode ? (
             <button
