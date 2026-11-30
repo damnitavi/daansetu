@@ -641,10 +641,44 @@ const DocumentInput = z.object({
   lang: z.enum(['hi', 'or', 'en', 'bn']),
 });
 
-const DocumentOutput = z.object({
-  looks_like: z.enum(['match', 'mismatch', 'unclear']),
-  name_on_document: z.string().nullable().default(null),
-  note: z.string().default(''),
+const DOC_TYPES = [
+  'death_certificate',
+  'aadhaar',
+  'bank_passbook',
+  'residence_proof',
+  'ration_or_bpl_card',
+  'age_proof',
+  'school_enrolment_certificate',
+  'disability_certificate',
+  'income_certificate',
+  'unknown',
+] as const;
+
+/**
+ * Strict extraction schema. Anything the model adds that is not declared here
+ * is stripped, so an ID number can never reach the browser, a log or a reply.
+ */
+const DocumentFields = z.object({
+  document_type: z.enum(DOC_TYPES).default('unknown'),
+  name: z.string().max(120).nullable().default(null),
+  relative_name: z.string().max(120).nullable().default(null),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .nullable()
+    .default(null),
+  issuing_office: z.string().max(160).nullable().default(null),
+  has_seal: z.boolean().nullable().default(null),
+  has_signature: z.boolean().nullable().default(null),
+  expiry_date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .nullable()
+    .default(null),
+  age: z.number().int().min(1).max(120).nullable().default(null),
+  district: z.string().max(60).nullable().default(null),
+  readable: z.boolean().default(true),
+  id_number_present: z.boolean().default(false),
 });
 
 export async function handleCheckDocument(body: unknown, env: Env): Promise<CoreResponse> {
@@ -652,27 +686,33 @@ export async function handleCheckDocument(body: unknown, env: Env): Promise<Core
   if (!parsed.success) return error(400, 'bad_request');
   if (decodedSize(parsed.data.imageBase64) > MAX_BODY_BYTES) return error(413, 'too_large');
 
-  const system = `You check a photo of one Indian government document.
-Say whether it looks like the document the user expected. Read the name only if it is clearly visible.
-Return ONLY JSON: {"looks_like":"match|mismatch|unclear","name_on_document":"string or null","note":"one short sentence in ${parsed.data.lang}"}
-Never invent a name. If the photo is blurry, dark or not a document, use "unclear".`;
+  const system = `You read ONE photo of an Indian government document. Report only what is clearly visible.
+Return ONLY this JSON:
+{"document_type":"one of: ${DOC_TYPES.join(', ')}","name":"holder's full name or null","relative_name":"father/husband name or null","date":"issue date as YYYY-MM-DD or null","issuing_office":"office name or null","has_seal":true|false|null,"has_signature":true|false|null,"expiry_date":"YYYY-MM-DD or null","age":number or null,"district":"district name as printed or null","readable":true|false,"id_number_present":true|false}
+Rules that must be followed:
+- NEVER transcribe, guess or repeat any ID number (Aadhaar number, account number, ration card number, registration number). Only set id_number_present.
+- id_number_present is true if any such number is visible, and false otherwise.
+- Set readable to false when the photo is blurry, dark, cut off, or not a document.
+- Use null whenever a field is not clearly visible. Never invent a name, date, seal or district.
+- Use "unknown" when the document type is not one of the listed values.
+- No prose, no explanation, no markdown.`;
 
   try {
     const raw = await chatJSON(
       env,
       system,
-      `Expected document: ${parsed.data.docType}`,
+      `The person expected a: ${parsed.data.docType}\nLanguage of the person: ${parsed.data.lang}`,
       {
-        timeoutMs: 10000,
+        timeoutMs: 12000,
         images: [{ dataUrl: `data:${parsed.data.mimeType};base64,${parsed.data.imageBase64}` }],
       },
     );
-    const result = DocumentOutput.safeParse(raw);
-    if (!result.success) {
-      return ok({ looks_like: 'unclear', name_on_document: null, note: '' });
-    }
-    return ok(result.data);
-  } catch {
+    const result = DocumentFields.safeParse(raw);
+    if (!result.success) return error(502, 'invalid_model_output');
+    return ok({ fields: result.data });
+  } catch (cause) {
+    const message = cause instanceof Error ? cause.message : '';
+    if (message === 'llm_not_configured') return error(503, 'vision_not_configured');
     return error(502, 'vision_failed');
   }
 }

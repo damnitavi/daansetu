@@ -55,7 +55,11 @@ you are actually holding. Run it on a real Android phone before trusting Odia.
 
 **P1**
 - Helper mode: on-device counter ("Family 1, 2, 3"), CSV export, clear all. No names, no ID numbers.
-- Document photo check through a vision model; the photo is used once and discarded.
+- Document photo check: on-phone blur, light, glare and framing gate before anything is uploaded;
+  strict vision extraction; and plain-code checks (right document, date, seal/signature, expiry,
+  name consistency across Hindi/Odia/English spellings, age and district fit). Results are
+  green/amber/red and spoken, end with "confirm at the office", and say "looks right" rather than
+  "verified". The photo is used once and discarded; ID numbers are never read or returned.
 - Noise-level warning before the first listen.
 
 **Not built (P2, by design):** missed-call access, reminders, pre-filled official forms, more states,
@@ -133,7 +137,7 @@ Local development mounts the same handlers at `/api/*` through a Vite middleware
 | `/api/asr` | audio base64, mimeType, lang | text, confidence, alternatives | 10 s |
 | `/api/tts` | text, lang | `audioBase64`, `mimeType` | 8 s |
 | `/api/classify-rejection` | text, lang | `{ code }` | 5 s |
-| `/api/check-document` | image base64, docType, lang | `looks_like`, `name_on_document`, `note` | 10 s |
+| `/api/check-document` | image base64, docType, lang | `{ fields }` — strict, no ID numbers | 12 s |
 
 ---
 

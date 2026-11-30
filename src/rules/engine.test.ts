@@ -73,7 +73,7 @@ describe('soft conditions', () => {
   const widow = RULES.find((rule) => rule.id === 'ignwps_widow_pension')!;
 
   it('do not block a verdict, they add a note', () => {
-    const evaluation = evaluate(widow, { age: 45, has_bank_account: false });
+    const evaluation = evaluate(widow, { age: 45, district: 'Khordha', has_bank_account: false });
     expect(evaluation.verdict).toBe('eligible');
     expect(evaluation.notes).toHaveLength(1);
     expect(evaluation.notes[0].fact).toBe('has_bank_account');

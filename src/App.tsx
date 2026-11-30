@@ -200,6 +200,7 @@ export default function App() {
     listeningRef.current = true;
     setInterim('');
     interimRef.current = '';
+    const promptAtStart = stateRef.current.prompt.id;
     try {
       // P1 noise check, once per session, before the first listen.
       if (!noiseCheckedRef.current) {
@@ -232,7 +233,11 @@ export default function App() {
       const result = await turn.listen(current.lang, { allowBargeIn: true });
       handleTranscriptRef.current(result.text, result.alternatives, result.confidence);
     } catch (error) {
-      if (error instanceof VoiceError && error.code !== 'aborted') {
+      // If a tap already answered this question, the conversation has moved on.
+      // A late recogniser failure belongs to the old question, so drop it
+      // instead of re-asking over the screen the tap just produced.
+      const movedOn = stateRef.current.prompt.id !== promptAtStart;
+      if (error instanceof VoiceError && error.code !== 'aborted' && !movedOn) {
         dispatch({ type: 'VOICE_PROBLEM', code: error.code });
       }
     } finally {
@@ -727,7 +732,15 @@ export default function App() {
           <div style={{ display: 'grid', gap: '0.9rem' }}>
             <DocumentList lang={lang} docIds={state.docQueue} status={state.docStatus} />
             {currentDoc ? (
-              <DocumentPhoto lang={lang} docId={currentDoc} onSpeak={speakText} />
+              <DocumentPhoto
+                lang={lang}
+                docId={currentDoc}
+                known={{
+                  age: typeof state.facts.age === 'number' ? state.facts.age : null,
+                  district: typeof state.facts.district === 'string' ? state.facts.district : null,
+                }}
+                onSpeak={speakText}
+              />
             ) : null}
           </div>
         );
